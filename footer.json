@@ -1,0 +1,4 @@
+data = `{
+	"footer_text_de": "&copy; Wladimir Spirin, e-mail: <a href='mailto:vspiri@mail.ru'> vspiri@mail.ru</><a href='http://www.yandex.ru'></>",
+	"footer_text_ru": "&copy; Владимир Спирин, e-mail:  <a href='mailto:vspiri@mail.ru'>vspiri@mail.ru</><a href='http://www.yandex.ru'></>"
+}`;
