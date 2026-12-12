@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="../../style.css" rel="stylesheet">
+<link href="../../bootstrap/css/bootstrap.css" rel="stylesheet">
+<script src="../../jquery-3.3.1.min.js"></script>
+<script src="../../bootstrap/js/bootstrap.js"></script>
+<title>Задачи на составление и решение уравнений из 2-х слагаемых</title>
+</head>
+<body>
+
+<div class="wrapper">
+	<div class="container">
+		<img src="../../top.jpg">
+
+		<p  class="h6"><span>Задачи на составление и решение уравнений из 2-х слагаемых</span></p><BR>
+
+		<div class="row">
+			<div class="col-sm-6">
+				<div id="zadanie" class="h6">
+					<!-- <span>Если </span> -->
+					<span id="equation" class="variable"></span><BR>
+					<!-- <span>, тогда x = </span> -->
+					<input type="text" id="answer" size="10"/>
+					<input type="submit" value="Проверить" onclick="check()" />
+				</div>
+				<BR>
+				<p  class="h6">
+				<span id="result"></span><br>
+				<span>Количество ошибок: </span>
+				<span id="z" class="variable"></span><BR>
+				<span id="reschenoSoobshenie">Решено примеров: </span>
+				<span id="counter" class="variable"></span><BR>
+				<span id="ostalosSoobshenie">Осталось примеров:</span> 
+				<span id="d" class="variable"></span>
+				</p>
+				Следующее :<BR>
+				<A HREF="uravn12.html">Дополнительные задачи на составление и решение уравнений из 2-х слагаемых</A><BR><BR>
+
+				<div class="h6"><A HREF="../../index.html"> Главная</A></div><BR>
+			</div>
+
+			<div class="col-sm-6">
+				Решение задачи:<BR><BR>
+				<span id="help"></span>	
+			</div>
+		</div>
+	</div>
+
+	<footer><div>&copy;  Владимир Спирин, 2019-2020, e-mail:  <a href='mailto:vspiri@mail.ru'>vspiri@mail.ru</a></div></footer>
+</div>
+<!-- <A HREF="" id="link">Главная</A><BR> -->
+<script>
+
+	var equationElem = document.getElementById('equation'),
+		answerElem = document.getElementById('answer'),
+		resultElem = document.getElementById('result'),
+		zadanieElem = document.getElementById('zadanie'),
+		ostalosSoobshenieElem = document.getElementById('ostalosSoobshenie'),
+		zElem = document.getElementById("z"),
+		dElem = document.getElementById("d"),
+		counterElem = document.getElementById("counter"),    //счетчик оставшихся заданий
+		helpElem = document.getElementById("help"),
+		
+		// текущее уравнение
+		currentEquation,
+		
+		d = 8, // счетчик оставшихся примеров
+		z = 0, // счетчик ошибок
+		counter = 0; // счетчик решенных примеров
+	
+	answerElem.onkeypress = handle;
+	
+	generateEquation();
+	viewEquation();
+	viewInfo();
+	
+	function check() {
+		var answer = answerElem.value;
+		if (currentEquation.trueAnswer==answer) {         // как применить фунуцию 
+		//if (x==answer) {         // как применить фунуцию 
+			resultElem.innerHTML = "Верно";
+            d = d-1;
+			counter = counter + 1;
+            generateEquation();
+			viewEquation();
+		} else {
+			resultElem.innerHTML = "Не верно";
+            z = z + 1; //увеличение счетчика ошибок
+		}
+		
+		answerElem.value = "";
+		
+		if (d == 0) {
+			zadanieElem.style.display = "none";
+			resultElem.innerHTML = "Молодец! Тест пройден!";
+			ostalosSoobshenieElem.innerHTML = "Количество решенных примеров: ";
+			d = counter;
+		}
+		viewInfo();
+		
+	}
+	
+	// СГЕНЕНИРИРОВАТЬ УРАВНЕНИЕ
+	function generateEquation() {
+		if (counter < 1) {
+			currentEquation = getEquation_1();
+		} else if (counter < 2){
+			currentEquation = getEquation_2();
+		} else if (counter < 3){
+			currentEquation = getEquation_3();
+		} else if (counter < 4){
+			currentEquation = getEquation_4();
+		} else if (counter < 5){
+			currentEquation = getEquation_5();
+		} else if (counter < 6){
+			currentEquation = getEquation_6();
+		} else if (counter < 7){
+			currentEquation = getEquation_7();
+		} else {
+			currentEquation = getEquation_8();
+		}
+	}
+		
+	
+	function handle(event) {      //функция для возможности ввода клавишей enter совместно с кнопкой "проверить"
+		if (event.keyCode == 13) {
+			check();
+		}
+	}
+
+	function viewEquation() {
+		equationElem.innerHTML = currentEquation.content;	// вывод на экран уравнения
+		helpElem.innerHTML = currentEquation.help;
+
+    }
+	
+	function viewInfo() {
+		zElem.innerHTML = z;        // вывод на экран количества оставшихся примеров
+		dElem.innerHTML = d;		// вывод на экран 
+		counterElem.innerHTML = counter; //счетчик решенных примеров
+	}
+	
+	function randomInteger(min, max) {
+		var rand = min - 0.5 + Math.random() * (max - min + 1)
+		rand = Math.round(rand);
+		return rand;
+	}
+	
+	
+	// У Ани на b  яблока больше чем у Светы.   Сколько яблок у Светы, если вместе у них a+c яблок?!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_1() {
+		var equation = {};
+		var a = randomInteger(5, 8),  //ввод первоначальных данных
+		    b = randomInteger(2, 4),
+			c = a+b,
+			d = a+c,
+			x = a;
+			
+		equation.content = 'У Ани на ' + b + ' яблока больше чем у Светы. <BR> Сколько яблок у Светы, если вместе у них <BR>' + d + ' яблок(а)? ';
+		equation.trueAnswer = x;
+		equation.help = 'Пусть у Светы (у неё яблок меньше - поэтому рекомендую именно это число принять за x) будет <B>x</B> яблок, <BR>тогда у Ани будет (x + '+b+
+		') яблок. <BR>Составляем и решаем уравнение: <BR>x + (x+'+b+')= '+d+	
+		'<BR>x + x + '+b+' = '+d+'<BR>2x+'+b+' = '+d+' <BR>2x = '+d+' - '+b+' <BR>2x = '+2*a+'<BR>x = '+2*a+'/2<BR>x = '+a+' - было яблок у Светы <BR>(x + '+b+') = '
+		+a+' + '+b+' = '+(a+b)+' - было  яблок у Ани. <BR>Проверка:<BR>'+a+ ' + ' +c+' = '+d+'<BR>'
+		+(a+c)+' = '+d+'<BR> В ответ пишем то число ,<BR>про которое спрашивается в задаче - количество яблок у Светы.';
+		return equation;
+		
+	}
+	// У Ани на b  яблока больше чем у Светы.   Сколько яблок у Ани, если вместе у них a+c яблок?!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_2() {
+		var equation = {};
+		var a = randomInteger(5, 8),  //ввод первоначальных данных
+		    b = randomInteger(2, 4),
+			c = a+b,
+			d = a+c,
+			x = c;
+			
+		equation.content = 'У Ани на ' + b + ' яблока больше чем у Светы. <BR> Сколько яблок у Ани, если вместе у них <BR>' + d + ' яблок(а)? ';
+		equation.trueAnswer = x;
+		equation.help = 'Нужно внимательно прочитать условие, <BR>составить и решить уравнение <BR>как в предыдущей задаче.';
+		return equation;
+		
+	}
+	// У Саши в b раз  больше мячиков чем у Николая. Сколько мячиков у Николая, если вместе у них  d мячиков?!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_3() {
+		var equation = {};
+		var a = randomInteger(5, 9),  //ввод первоначальных данных
+		    b = randomInteger(2, 4),
+			c = a*b,
+			d = a+c,
+			x = a;
+			
+		equation.content = 'У Саши в ' + b + ' раза  больше мячиков чем у Николая. <BR>Сколько мячиков у Николая, если вместе  <BR>у них ' + d + '  мячиков? ';
+		equation.trueAnswer = x;
+		equation.help = 'Пусть у Николая (у него мячиков меньше - поэтому рекомендую именно это число принять за x) - будет <B>x</B> мячиков, <BR>тогда у Саши будет '
+		+b+'&middot;x мячиков. <BR>Составляем и решаем уравнение: <BR>x + '+b+'&middot;x = '+d+	
+		'<BR>x + '+b+'x = '+d+'<BR>(1 + '+b+' ) &middot; x = '+d+' <BR>'+(b+1)+'x = '+d+' <BR>x =  '+d+':'+(b+1)+'<BR>x = '+a+' - было мячиков  у Николая <BR>'
+		+b+'&middot;x = '+b+' &middot; '+a+' = '+(a*b)+' - было  мячиков у Саши. <BR>Проверка:<BR>'+a+ ' + ' +c+' = '+d+'<BR>'
+		+(a+c)+' = '+d+'<BR>В ответ пишем то число ,<BR>про которое спрашивается в задаче - количество мячиков  у Николая.';
+		return equation;
+		
+	}
+	// У Саши в b раз  больше мячиков чем у Николая. Сколько мячиков у Саши, если вместе у них  d мячиков?!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_4() {
+		var equation = {};
+		var a = randomInteger(5, 9),  //ввод первоначальных данных
+		    b = randomInteger(2, 4),
+			c = a*b,
+			d = a+c,
+			x = c;
+			
+		equation.content = 'У Саши в ' + b + ' раза  больше мячиков чем у Николая. <BR>Сколько мячиков у Саши, если вместе  <BR>у них ' + d + '  мячик(ов)? ';
+		equation.trueAnswer = x;
+		equation.help = 'Нужно внимательно прочитать условие, <BR>составить и решить уравнение <BR>как в предыдущей задаче.';
+		return equation;
+		
+	}
+	
+	
+	// Ручка  стоит на b рубля меньше чем блокнот. Сколько стоит ручка, если за ручку и блокнот заплатили d рублей?  !!!!!!!!!
+	function getEquation_5() {
+		var equation = {};
+		var a = randomInteger(5, 10),
+		    b = randomInteger(2, 4),
+			c=a-b,
+			d=a+c,
+			x =c;
+		equation.content = 'Ручка  стоит на ' + b + ' рубля меньше чем блокнот.  <BR>Сколько стоит ручка, если за ручку и <BR>блокнот заплатили ' + d + ' рублей?  ';
+		equation.trueAnswer = x;
+		equation.help = 'Нужно внимательно прочитать условие, <BR>составить и решить уравнение <BR>как и в предыдущих задачах';
+		return equation;
+	}
+	
+	// Ручка  стоит на b рубля меньше чем блокнот. Сколько стоит блокнот, если за ручку и блокнот заплатили d рублей?  !!!!!!!!!
+	function getEquation_6() {
+		var equation = {};
+		var a = randomInteger(5, 10),
+		    b = randomInteger(2, 4),
+			c=a-b,
+			d=a+c,
+			x =a;
+		equation.content = 'Ручка  стоит на ' + b + ' рубля меньше чем блокнот.  <BR>Сколько стоит блокнот, если за ручку и блокнот <BR>заплатили ' + d + ' рублей?  ';
+		equation.trueAnswer = x;
+		equation.help = 'Нужно внимательно прочитать условие, <BR>составить и решить уравнение <BR>как и в предыдущих задачах.';
+		return equation;
+	}
+	// Линейка  стоит в b раз  меньше чем тетрадка. Сколько стоит ручка, если за ручку и тетрадку заплатили   d  рублей? ?  !!!!!!!!!
+	function getEquation_7() {
+		var equation = {};
+		var a = randomInteger(5, 10),
+		    b = randomInteger(2, 9),
+			c=a*b,
+			d=a+c,
+			x =a;
+		equation.content = 'Ручка  стоит в ' + b + ' раз(а)  меньше чем тетрадка. <BR>Сколько стоит ручка, если за ручку и тетрадку  <BR> заплатили '+d+' рублей ?';
+		equation.trueAnswer = x;
+		equation.help = 'Нужно внимательно прочитать условие, <BR>составить и решить уравнение <BR>как и в предыдущих задачах';
+		return equation;
+	}
+	
+	// Линейка  стоит в b раз  меньше чем тетрадка. Сколько стоит ручка, если за ручку и тетрадку заплатили   d  рублей? ?  !!!!!!!!!
+	function getEquation_8() {
+		var equation = {};
+		var a = randomInteger(5, 10),
+		    b = randomInteger(2, 9),
+			c=a*b,
+			d=a+c,
+			x =c;
+		equation.content = 'Ручка  стоит в ' + b + ' раз(а)  меньше чем тетрадка. <BR>Сколько стоит тетрадка, если за ручку и тетрадку  <BR> заплатили '+d+' рублей ?';
+		equation.trueAnswer = x;
+		equation.help = 'Нужно внимательно прочитать условие, <BR>составить и решить уравнение <BR>как и в предыдущих задачах.';
+		return equation;
+	}
+	
+
+</script>
+</body>
+</html>

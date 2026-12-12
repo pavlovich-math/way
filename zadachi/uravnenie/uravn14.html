@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="../../style.css" rel="stylesheet">
+<link href="../../bootstrap/css/bootstrap.css" rel="stylesheet">
+<script src="../../jquery-3.3.1.min.js"></script>
+<script src="../../bootstrap/js/bootstrap.js"></script>
+<title>Задачи на части и отношения</title>
+</head>
+<body>
+<div class="wrapper">
+<div class="container">
+<img src="../../top.jpg">
+
+<p  class="h6"><span>Задачи на части и отношения</span></p><BR>
+
+<div class="row">
+	<div class="col-sm-6">
+	<div id="zadanie" >
+		<!-- <span>Если </span> -->
+		<span id="equation" class="variable"></span><BR>
+		<!-- <span>, тогда x = </span> -->
+		<input type="text" id="answer" size="10"/>
+		<input type="submit" value="Проверить" onclick="check()" />
+	</div>
+	
+<BR>
+		<p  class="h6">
+			<span id="result"></span><br>
+			<span>Количество ошибок: </span>
+			<span id="z" class="variable"></span><BR>
+			<span id="reschenoSoobshenie">Решено примеров: </span>
+			<span id="counter" class="variable"></span><BR>
+			<span id="ostalosSoobshenie">Осталось примеров:</span> 
+			<span id="d" class="variable"></span>
+		</p>
+<!-- Следующее :<BR> -->
+ <!-- <A HREF="urav12.html">Задачи на составление и решение уравнений из 3-х слогаемых</A><BR><BR> -->
+
+ <div class="h6">	<A HREF="../../index.html"> Главная</A></div><BR>
+</div>
+
+
+<div class="col-sm-6">
+	Решение задачи:<BR><BR>
+<span id="help"></span>	
+</div>
+</div>
+</div>
+
+	<footer><div>&copy;  Владимир Спирин, 2019-2020, e-mail:  <a href='mailto:vspiri@mail.ru'>vspiri@mail.ru</a></div></footer>
+</div>
+
+<!-- <A HREF="" id="link">Главная</A><BR> -->
+<script>
+
+	var equationElem = document.getElementById('equation'),
+		answerElem = document.getElementById('answer'),
+		resultElem = document.getElementById('result'),
+		zadanieElem = document.getElementById('zadanie'),
+		ostalosSoobshenieElem = document.getElementById('ostalosSoobshenie'),
+		zElem = document.getElementById("z"),
+		dElem = document.getElementById("d"),
+		counterElem = document.getElementById("counter"),    //счетчик оставшихся заданий
+		helpElem = document.getElementById("help"),
+		
+		// текущее уравнение
+		currentEquation,
+		
+		d = 7, // счетчик оставшихся примеров
+		z = 0, // счетчик ошибок
+		counter = 0; // счетчик решенных примеров
+	
+	answerElem.onkeypress = handle;
+	
+	generateEquation();
+	viewEquation();
+	viewInfo();
+	
+	function check() {
+		var answer = answerElem.value;
+		if (currentEquation.trueAnswer==answer) {         // как применить фунуцию 
+		//if (x==answer) {         // как применить фунуцию 
+			resultElem.innerHTML = "Верно";
+            d = d-1;
+			counter = counter + 1;
+            generateEquation();
+			viewEquation();
+		} else {
+			resultElem.innerHTML = "Не верно";
+            z = z + 1; //увеличение счетчика ошибок
+		}
+		
+		answerElem.value = "";
+		
+		if (d == 0) {
+			zadanieElem.style.display = "none";
+			resultElem.innerHTML = "Молодец! Тест пройден!";
+			ostalosSoobshenieElem.innerHTML = "Количество решенных примеров: ";
+			d = counter;
+		}
+		viewInfo();
+		
+	}
+	
+	// СГЕНЕНИРИРОВАТЬ УРАВНЕНИЕ
+	function generateEquation() {
+		if (counter < 1) {
+			currentEquation = getEquation_1();
+		} else if (counter < 2){
+			currentEquation = getEquation_2();
+		} else if (counter < 3){
+			currentEquation = getEquation_3();
+		} else if (counter < 4){
+			currentEquation = getEquation_4();
+		} else if (counter < 5){
+			currentEquation = getEquation_5();
+		} else if (counter < 6){
+			currentEquation = getEquation_6();
+		} else {
+			currentEquation = getEquation_7();
+		}
+	}
+		
+	
+	function handle(event) {      //функция для возможности ввода клавишей enter совместно с кнопкой "проверить"
+		if (event.keyCode == 13) {
+			check();
+		}
+	}
+
+	function viewEquation() {
+		equationElem.innerHTML = currentEquation.content;	// вывод на экран уравнения
+		helpElem.innerHTML = currentEquation.help;
+
+    }
+	
+	function viewInfo() {
+		zElem.innerHTML = z;        // вывод на экран количества оставшихся примеров
+		dElem.innerHTML = d;		// вывод на экран 
+		counterElem.innerHTML = counter; //счетчик решенных примеров
+	}
+	
+	function randomInteger(min, max) {
+		var rand = min - 0.5 + Math.random() * (max - min + 1)
+		rand = Math.round(rand);
+		return rand;
+	}
+	
+	
+	// В корзине лежали яблоки и груши, причем на 1-но яблоко приходилось b груш. Сколько было яблок, если всего в корзине было e фрукт(а)!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_1() {
+		var equation = {};
+		var a = 1,  // часть яблок 
+		    b = randomInteger(2, 4),//часть груш
+			c = a+b,  //ввод первоначальных данных
+		    d = randomInteger(5, 9),
+			e = c*d,
+			x = a*d;
+			
+		equation.content = 'В корзине лежат яблоки и груши, <BR>причем на 1-но яблоко приходится ' + b + ' груши. <BR>Сколько в корзине яблок, если всего в корзине  ' + e + ' фрукт(ов)? ';
+		equation.trueAnswer = x;
+		equation.help = 'Пусть в корзине <B>x</B> яблок, <BR>тогда груш будет '+b+' &middot; x. <BR>Составляем и решаем уравнение:'+
+		'<BR>x + '+b+'x  = '+e+	
+		'<BR>'+c+'x = '+e+
+		'<BR>x = '+e+' : '+c+' = '+d+ ' - количество яблок'+
+		'<BR>'+b+'x = '+b+' &middot; '+d+' = '+b*d+' - количество груш'+
+		'<BR>Проверка:'+
+		'<BR>'+a*d+' + '+b*d+' = '+e+
+		'<BR>'+(a*d+b*d)+' = '+e+
+		'<BR>В ответ пишем то число ,<BR>про которое спрашивается в задаче - количество яблок в корзине.';
+		return equation;
+		
+	}
+	
+	// В корзине лежали яблоки и груши, причем на 1-но яблоко приходилось b груш. Сколько было груш, если всего в корзине было e фрукт(а)!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_2() {
+		var equation = {};
+		var a = 1,  // часть яблок 
+		    b = randomInteger(2, 4),//часть груш
+			c = a+b,  //ввод первоначальных данных
+		    d = randomInteger(5, 9),
+			e = c*d,
+			x = b*d;
+			
+		equation.content = 'В корзине лежат яблоки и груши, <BR>причем на 1-но яблоко приходится ' + b + ' груши. <BR>Сколько в корзине груш, если всего в корзине  ' + e + ' фрукт(ов)? ';
+		equation.trueAnswer = x;
+		equation.help = 'Нужно внимательно прочитать условие, <BR>составить и решить уравнение <BR>как в предыдущей задаче.';
+		return equation;
+		
+	}
+	
+	//  В	 состав	 чайного	 сбора	 входят	 a части малины	и  b  частей шиповника.	  Сколько	граммов	 шиповника входит	 в	f	 г	такого	сбора?!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_3() {
+		var equation = {};
+		var a = randomInteger(2, 4),  // частей малины
+		    b = randomInteger(5, 9),//частей шиповника
+			c = randomInteger(4, 9),//весит одна часть
+			d = a*c, //весит малина
+			e = b*c, //весит шиповник
+			f = d+e, //весит сбора
+			x = e;
+			
+		equation.content = 'В	 состав	 чайного	 сбора	 входят	 <BR>'+a+' части малины	и  '+b+'  частей шиповника.	  <BR>Сколько	граммов	 шиповника содержит	'+f+' г	такого	сбора? ';
+		equation.trueAnswer = x;
+		equation.help = 'Пусть одна часть будет <B>x</B> г, <BR>тогда малины будет '+a+' &middot; x г, а шиповника будет '+b+' &middot; x г. <BR>Составляем и решаем уравнение:'+
+		'<BR>'+a+'x + '+b+'x  = '+f+	
+		'<BR>'+(a+b)+'x = '+f+
+		'<BR>x = '+f+' : '+(a+b)+' = '+c+ 'г - весит одна часть'+
+		'<BR>'+a+'x = '+a+' &middot; '+c+' = '+d+'г - весит малина'+
+		'<BR>'+b+'x = '+b+' &middot; '+c+' = '+e+'г - весит шиповник'+
+		'<BR>Проверка:'+
+		'<BR>'+a*c+' + '+b*c+' = '+f+
+		'<BR>'+(a*c+b*c)+' = '+f+
+		'<BR>В ответ пишем то число ,<BR>про которое спрашивается в задаче - вес шиповника.';
+		return equation;
+		
+	}
+	
+	
+	//  В	 состав	 чайного	 сбора	 входят	 a части малины	и  b  частей шиповника.	  Сколько	граммов	 малины содержит f	 г	такого	сбора?!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_4() {
+		var equation = {};
+		var a = randomInteger(2, 4),  // частей малины
+		    b = randomInteger(5, 9),//частей шиповника
+			c = randomInteger(4, 9),//весит одна часть
+			d = a*c, //весит малина
+			e = b*c, //весит шиповник
+			f = d+e, //весит сбор
+			x = d;
+			
+		equation.content = 'В	 состав	 чайного	 сбора	 входят	 <BR>'+a+' части малины	и  '+b+'  частей шиповника.	  <BR>Сколько	граммов	 малины содержит	'+f+' г	такого	сбора? ';
+		equation.trueAnswer = x;
+		equation.help = 'Нужно внимательно прочитать условие, <BR>составить и решить уравнение <BR>как в предыдущей задаче.';
+		return equation;
+		
+	}	
+	
+	
+	
+	//  Чайный	 сбор содержит смородину и  шиповник в отношении a:b (на a части смородины приходится b частей шиповника).	  Сколько	граммов	 шиповника содержит f	 г	такого	сбора?!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_5() {
+		var equation = {};
+		var a = randomInteger(2, 4),  // частей смородины
+		    b = randomInteger(5, 9),//частей шиповника
+			c = randomInteger(4, 9),//весит одна часть
+			d = a*c, //весит смородина
+			e = b*c, //весит шиповник
+			f = d+e, //весит сбор
+			x = e;
+			
+		equation.content = 'Чайный	 сбор содержит смородину и  шиповник в отношении <BR>'+a+' :  '+b+' (на '+a+' части смородины приходится '+b+' частей шиповника).<BR>Сколько	граммов	 шиповника содержит	'+f+' г	такого	сбора? ';
+		equation.trueAnswer = x;
+		equation.help = 'Нужно внимательно прочитать условие, <BR>составить и решить уравнение <BR>как в предыдущей задаче.';
+		return equation;
+		
+	}	
+	
+	//  Чайный	 сбор содержит смородину и  шиповник в отношении a:b (на a части смородины приходится b частей шиповника).	  Сколько	весит чайный сбор, если он содержит d г	смородины?!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_6() {
+		var equation = {};
+		var a = randomInteger(2, 4),  // частей смородины
+		    b = randomInteger(5, 9),//частей шиповника
+			c = randomInteger(4, 9),//весит одна часть
+			d = a*c, //весит смородина
+			e = b*c, //весит шиповник
+			f = d+e, //весит сбор
+			x = f;
+			
+		equation.content = 'Чайный	 сбор содержит смородину и  шиповник в отношении <BR>'+a+' :  '+b+' (на '+a+' части смородины приходится '+b+' частей шиповника).<BR>Сколько	весит чайный сбор, <BR>если он содержит	'+d+' г	смородины? ';
+		equation.trueAnswer = x;
+		equation.help = 'Нужно внимательно прочитать условие, <BR>составить и решить уравнение <BR>как в предыдущей задаче.';
+		return equation;
+		
+	}	
+		//  Чайный	 сбор содержит смородину и  шиповник в отношении a:b (на a части смородины приходится b частей шиповника).	  Сколько	весит чайный сбор, если шиповника было на e-d г	,больше чем смородины?!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_7() {
+		var equation = {};
+		var a = randomInteger(2, 4),  // частей смородины
+		    b = randomInteger(5, 9),//частей шиповника
+			c = randomInteger(4, 9),//весит одна часть
+			d = a*c, //весит смородина
+			e = b*c, //весит шиповник
+			f = d+e, //весит сбор
+			x = f;
+			
+		equation.content = 'Чайный	 сбор содержит смородину и  шиповник в отношении <BR>'+a+' :  '+b+' (на '+a+' части смородины приходится '+b+' частей шиповника).<BR>Сколько весит чайный сбор, <BR>если шиповника было на	'
+		+(e-d)+' г	больше чем смородины? ';
+		equation.trueAnswer = x;
+		equation.help = 'Нужно внимательно прочитать условие, <BR>составить и решить уравнение <BR>как в предыдущей задаче.';
+		return equation;
+		
+	}	
+
+</script>
+
+
+
+</body>
+</html>

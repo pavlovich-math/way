@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="../../../style.css" rel="stylesheet">
+<link href="../../../bootstrap/css/bootstrap.css" rel="stylesheet">
+<script src="../../../jquery-3.3.1.min.js"></script>
+<script src="../../../bootstrap/js/bootstrap.js"></script>
+<title>Примеры на распределительный закон умножения</title>
+</head>
+<body>
+
+<div class="container">
+<img src="../../../top.jpg">
+
+<p  class="h6"><span>Примеры на распределительный закон умножения.</span></p><BR>
+
+<div class="left">
+	<div id="zadanie" class="h6">
+		<!-- <span>Если </span> -->
+		<span id="equation" class="variable"></span><BR>
+		<!-- <span>, тогда x = </span> -->
+		<input type="text" id="answer" size="10"/>
+		<input type="submit" value="Проверить" onclick="check()" />
+	</div>
+<BR>
+		<p  class="h6">
+			<span id="result"></span><br>
+			<span>Количество ошибок: </span>
+			<span id="z" class="variable"></span><BR>
+			<span id="reschenoSoobshenie">Решено примеров: </span>
+			<span id="counter" class="variable"></span><BR>
+			<span id="ostalosSoobshenie">Осталось примеров:</span> 
+			<span id="d" class="variable"></span>
+		</p>
+<!-- Следующее :<BR> -->
+ <!-- <A HREF="nat12.html"></A><BR><BR> -->
+
+ <div class="h6">	<A HREF="../../../index.html"> Главная</A></div><BR>
+</div>
+
+<div class="right">
+	
+<span id="help"></span>	
+</div>
+</div>
+
+
+<!-- <A HREF="" id="link">Главная</A><BR> -->
+<script>
+
+	var equationElem = document.getElementById('equation'),
+		answerElem = document.getElementById('answer'),
+		resultElem = document.getElementById('result'),
+		zadanieElem = document.getElementById('zadanie'),
+		ostalosSoobshenieElem = document.getElementById('ostalosSoobshenie'),
+		zElem = document.getElementById("z"),
+		dElem = document.getElementById("d"),
+		counterElem = document.getElementById("counter"),    //счетчик оставшихся заданий
+		helpElem = document.getElementById("help"),
+		
+		// текущее уравнение
+		currentEquation,
+		
+		d = 20, // счетчик оставшихся примеров
+		z = 0, // счетчик ошибок
+		counter = 0; // счетчик решенных примеров
+	
+	answerElem.onkeypress = handle;
+	
+	generateEquation();
+	viewEquation();
+	viewInfo();
+	
+	function check() {
+		var answer = answerElem.value;
+		if (currentEquation.trueAnswer==answer) {         // как применить фунуцию 
+		//if (x==answer) {         // как применить фунуцию 
+			resultElem.innerHTML = "Верно";
+            d = d-1;
+			counter = counter + 1;
+            generateEquation();
+			viewEquation();
+		} else {
+			resultElem.innerHTML = "Не верно";
+            z = z + 1; //увеличение счетчика ошибок
+		}
+		
+		answerElem.value = "";
+		
+		if (d == 0) {
+			zadanieElem.style.display = "none";
+			resultElem.innerHTML = "Молодец! Тест пройден!";
+			ostalosSoobshenieElem.innerHTML = "Количество решенных примеров: ";
+			d = counter;
+		}
+		viewInfo();
+		
+	}
+	
+	// СГЕНЕНИРИРОВАТЬ УРАВНЕНИЕ
+	function generateEquation() {
+		if (counter < 2) {
+			currentEquation = getEquation_1();
+		} else if (counter < 4){
+			currentEquation = getEquation_2();
+		} else if (counter < 6){
+			currentEquation = getEquation_3();
+		} else if (counter < 8){
+			currentEquation = getEquation_4();
+		} else if (counter < 10){
+			currentEquation = getEquation_5();
+		} else if (counter < 12){
+			currentEquation = getEquation_6();
+		} else if (counter < 14){
+			currentEquation = getEquation_7();
+		} else if (counter < 16){
+			currentEquation = getEquation_8();
+		} else if (counter < 18){
+			currentEquation = getEquation_9();
+		} else {
+			currentEquation = getEquation_10();
+		}
+	}
+		
+	
+	function handle(event) {      //функция для возможности ввода клавишей enter совместно с кнопкой "проверить"
+		if (event.keyCode == 13) {
+			check();
+		}
+	}
+
+	function viewEquation() {
+		equationElem.innerHTML = currentEquation.content;	// вывод на экран уравнения
+		helpElem.innerHTML = currentEquation.help;
+
+    }
+	
+	function viewInfo() {
+		zElem.innerHTML = z;        // вывод на экран количества оставшихся примеров
+		dElem.innerHTML = d;		// вывод на экран 
+		counterElem.innerHTML = counter; //счетчик решенных примеров
+	}
+	
+	function randomInteger(min, max) {
+		var rand = min - 0.5 + Math.random() * (max - min + 1)
+		rand = Math.round(rand);
+		return rand;
+	}
+	
+	
+	// x = a*b+a*c;!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_1() {
+		var equation = {};
+		var a = randomInteger(2, 9),  //ввод первоначальных данных
+		    b = randomInteger(2, 5),
+			d = 10,
+			c = d-b,  
+			x = d*a;
+			
+		equation.content = 'Использую распределительный закон умножения,<BR> решите: <BR>'+a+' &middot; '+b+' + '+a+' &middot; '+c+ ' = ';
+		equation.trueAnswer = x;
+		equation.help = 'Распределительный закон умножения:<BR> <B>a</B> &middot; b + <B>a</B> &middot; c = <B>a</B> &middot; (b+c)<BR> <B>a</B> &middot; b - <B>a</B> &middot; c = <B>a</B> &middot; (b-c). <BR>Например: '
+		+'<BR><B>3</B> &middot; 5 + <B>3</B> &middot; 4 = <B>3</B> &middot; (5 + 4) = <B>3</B> &middot; 9 = 27<BR> <B>3</B> &middot; 5 - <B>3</B> &middot; 4 = <B>3</B> &middot; (5 - 4) = <B>3</B> &middot; 1 = 3';
+		return equation;
+		
+	}
+	// x = a*b+a*c;!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_2() {
+		var equation = {};
+		var a = randomInteger(2, 9),  //ввод первоначальных данных
+		    b = randomInteger(2, 5),
+			d = randomInteger(6, 11),
+			c = d-b,  
+			x = d*a;
+			
+		equation.content = 'Использую распределительный закон умножения,<BR> решите: <BR>'+a+' &middot; '+b+' + '+a+' &middot; '+c+ ' = ';
+		equation.trueAnswer = x;
+		equation.help = 'Распределительный закон умножения:<BR> <B>a</B> &middot; b + <B>a</B> &middot; c = <B>a</B> &middot; (b+c)<BR> <B>a</B> &middot; b - <B>a</B> &middot; c = <B>a</B> &middot; (b-c). <BR>Например: '
+		+'<BR><B>3</B> &middot; 5 + <B>3</B> &middot; 4 = <B>3</B> &middot; (5 + 4) = <B>3</B> &middot; 9 = 27<BR> <B>3</B> &middot; 5 - <B>3</B> &middot; 4 = <B>3</B> &middot; (5 - 4) = <B>3</B> &middot; 1 = 3';
+		return equation;
+		
+	}
+	// x = a*b-a*c;!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_3() {
+		var equation = {};
+		var a = randomInteger(2, 9),  //ввод первоначальных данных
+		    d = 10,
+			c = randomInteger(2, 9),  
+			b = d+c,
+			x = d*a;
+			
+		equation.content = 'Использую распределительный закон умножения,<BR> решите устно: <BR>'+a+' &middot; '+b+' - '+a+' &middot; '+c+ ' = ';
+		equation.trueAnswer = x;
+		equation.help = 'Распределительный закон умножения:<BR> <B>a</B> &middot; b + <B>a</B> &middot; c = <B>a</B> &middot; (b+c)<BR> <B>a</B> &middot; b - <B>a</B> &middot; c = <B>a</B> &middot; (b-c). <BR>Например: '
+		+'<BR><B>3</B> &middot; 5 + <B>3</B> &middot; 4 = <B>3</B> &middot; (5 + 4) = <B>3</B> &middot; 9 = 27<BR> <B>3</B> &middot; 5 - <B>3</B> &middot; 4 = <B>3</B> &middot; (5 - 4) = <B>3</B> &middot; 1 = 3';
+		return equation;
+		
+	}
+	// x = a*b-a*c;!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_4() {
+		var equation = {};
+		var a = randomInteger(2, 9),  //ввод первоначальных данных
+		    d = randomInteger(2, 9),
+			c = randomInteger(2, 9),  
+			b = d+c,
+			x = d*a;
+			
+		equation.content = 'Использую распределительный закон умножения,<BR> решите: <BR>'+a+' &middot; '+b+' - '+a+' &middot; '+c+ ' = ';
+		equation.trueAnswer = x;
+		equation.help = 'Распределительный закон умножения:<BR> <B>a</B> &middot; b + <B>a</B> &middot; c = <B>a</B> &middot; (b+c)<BR> <B>a</B> &middot; b - <B>a</B> &middot; c = <B>a</B> &middot; (b-c). <BR>Например: '
+		+'<BR><B>3</B> &middot; 5 + <B>3</B> &middot; 4 = <B>3</B> &middot; (5 + 4) = <B>3</B> &middot; 9 = 27<BR> <B>3</B> &middot; 5 - <B>3</B> &middot; 4 = <B>3</B> &middot; (5 - 4) = <B>3</B> &middot; 1 = 3';
+		return equation;
+		
+	}
+	
+	
+	// x = a*b+a*c;!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_5() {
+		var equation = {};
+		var a = randomInteger(2, 9),  //ввод первоначальных данных
+		    b = randomInteger(2, 50),
+			d = 100,
+			c = d-b,  
+			x = d*a;
+			
+		equation.content = 'Использую распределительный закон умножения,<BR> решите: <BR>'+a+' &middot; '+b+' + '+c+' &middot; '+ca+ ' = ';
+		equation.trueAnswer = x;
+		equation.help = 'Распределительный закон умножения:<BR> <B>a</B> &middot; b + <B>a</B> &middot; c = <B>a</B> &middot; (b+c)<BR> <B>a</B> &middot; b - <B>a</B> &middot; c = <B>a</B> &middot; (b-c). <BR>Например: '
+		+'<BR><B>3</B> &middot; 5 + <B>3</B> &middot; 4 = <B>3</B> &middot; (5 + 4) = <B>3</B> &middot; 9 = 27<BR> <B>3</B> &middot; 5 - <B>3</B> &middot; 4 = <B>3</B> &middot; (5 - 4) = <B>3</B> &middot; 1 = 3';
+		return equation;
+		
+	}
+	// x = a*b-a*c;!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_6() {
+		var equation = {};
+		var a = randomInteger(2, 9),  //ввод первоначальных данных
+		    d = 100,
+			c = randomInteger(2, 99),  
+			b = d+c,
+			x = d*a;
+			
+		equation.content = 'Использую распределительный закон умножения,<BR> решите: <BR>'+b+' &middot; '+a+' - '+a+' &middot; '+c+ ' = ';
+		equation.trueAnswer = x;
+		equation.help = 'Распределительный закон умножения:<BR> <B>a</B> &middot; b + <B>a</B> &middot; c = <B>a</B> &middot; (b+c)<BR> <B>a</B> &middot; b - <B>a</B> &middot; c = <B>a</B> &middot; (b-c). <BR>Например: '
+		+'<BR><B>3</B> &middot; 5 + <B>3</B> &middot; 4 = <B>3</B> &middot; (5 + 4) = <B>3</B> &middot; 9 = 27<BR> <B>3</B> &middot; 5 - <B>3</B> &middot; 4 = <B>3</B> &middot; (5 - 4) = <B>3</B> &middot; 1 = 3';
+		return equation;
+		
+	}
+	// x = a*b+a*c;!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_7() {
+		var equation = {};
+		var a = randomInteger(2, 9),  //ввод первоначальных данных
+		    b = randomInteger(2, 5),
+			d1 = randomInteger(6, 11),
+			d = 10*d1,
+			c = d-b,  
+			x = d*a;
+			
+		equation.content = 'Использую распределительный закон умножения,<BR> решите: <BR>'+b+' &middot; '+a+' + '+c+' &middot; '+a+ ' = ';
+		equation.trueAnswer = x;
+		equation.help = 'Распределительный закон умножения:<BR> <B>a</B> &middot; b + <B>a</B> &middot; c = <B>a</B> &middot; (b+c)<BR> <B>a</B> &middot; b - <B>a</B> &middot; c = <B>a</B> &middot; (b-c). <BR>Например: '
+		+'<BR><B>3</B> &middot; 5 + <B>3</B> &middot; 4 = <B>3</B> &middot; (5 + 4) = <B>3</B> &middot; 9 = 27<BR> <B>3</B> &middot; 5 - <B>3</B> &middot; 4 = <B>3</B> &middot; (5 - 4) = <B>3</B> &middot; 1 = 3';
+		return equation;
+		
+	}
+	// x = a*b-a*c;!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_8() {
+		var equation = {};
+		var a = randomInteger(2, 9),  //ввод первоначальных данных
+		    c = randomInteger(2, 5),
+			b = randomInteger(6, 11),
+			d = 10*d1,
+			b = d+c,  
+			x = d*a;
+			
+		equation.content = 'Использую распределительный закон умножения,<BR> решите: <BR>'+a+' &middot; '+b+' - '+c+' &middot; '+a+ ' = ';
+		equation.trueAnswer = x;
+		equation.help = 'Распределительный закон умножения:<BR> <B>a</B> &middot; b + <B>a</B> &middot; c = <B>a</B> &middot; (b+c)<BR> <B>a</B> &middot; b - <B>a</B> &middot; c = <B>a</B> &middot; (b-c). <BR>Например: '
+		+'<BR><B>3</B> &middot; 5 + <B>3</B> &middot; 4 = <B>3</B> &middot; (5 + 4) = <B>3</B> &middot; 9 = 27<BR> <B>3</B> &middot; 5 - <B>3</B> &middot; 4 = <B>3</B> &middot; (5 - 4) = <B>3</B> &middot; 1 = 3';
+		return equation;
+		
+	}
+	// x = a*b+a*c+a*d;!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_9() {
+		var equation = {};
+		var a = randomInteger(2, 9),  //ввод первоначальных данных
+		    b = randomInteger(2, 3),
+			c = randomInteger(4, 5),
+			d = randomInteger(6, 7),
+			x = (b+c+d)*a;
+			
+		equation.content = 'Использую распределительный закон умножения,<BR> решите: <BR>'+a+' &middot; '+b+' + '+a+' &middot; '+c+ ' + '+d+' &middot; '+a+ ' = ';
+		equation.trueAnswer = x;
+		equation.help = 'Распределительный закон умножения:<BR> <B>a</B> &middot; b + <B>a</B> &middot; c = <B>a</B> &middot; (b+c)<BR> <B>a</B> &middot; b - <B>a</B> &middot; c = <B>a</B> &middot; (b-c). <BR>Например: '
+		+'<BR><B>3</B> &middot; 5 + <B>3</B> &middot; 4 = <B>3</B> &middot; (5 + 4) = <B>3</B> &middot; 9 = 27<BR> <B>3</B> &middot; 5 - <B>3</B> &middot; 4 = <B>3</B> &middot; (5 - 4) = <B>3</B> &middot; 1 = 3';
+		return equation;
+		
+	}
+	// x = a*b+a*c-a*d;!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_10() {
+		var equation = {};
+		var a = randomInteger(5, 9),  //ввод первоначальных данных
+		    b = randomInteger(4, 9),
+			c = randomInteger(3, 4),
+			d = randomInteger(5, 7),
+			x = (b+c-d)*a;
+			
+		equation.content = 'Использую распределительный закон умножения,<BR> решите: <BR>'+b+' &middot; '+a+' + '+a+' &middot; '+c+ ' - '+a+' &middot; '+d+ ' = ';
+		equation.trueAnswer = x;
+		equation.help = 'Распределительный закон умножения:<BR> <B>a</B> &middot; b + <B>a</B> &middot; c = <B>a</B> &middot; (b+c)<BR> <B>a</B> &middot; b - <B>a</B> &middot; c = <B>a</B> &middot; (b-c). <BR>Например: '
+		+'<BR><B>3</B> &middot; 5 + <B>3</B> &middot; 4 = <B>3</B> &middot; (5 + 4) = <B>3</B> &middot; 9 = 27<BR> <B>3</B> &middot; 5 - <B>3</B> &middot; 4 = <B>3</B> &middot; (5 - 4) = <B>3</B> &middot; 1 = 3';
+		return equation;
+		
+	}
+
+</script>
+
+<footer id="footer"><div>&copy;  Владимир Спирин, 2019-2022, e-mail:  <a href='mailto:vspiri@mail.ru'>vspiri@mail.ru</></div></footer>
+
+</body>
+</html>

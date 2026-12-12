@@ -1,0 +1,128 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Сложение 2-х двухзначных чисел с однозначным (устно)</title>
+<link href="../../style.css" rel="stylesheet">
+<link href="../../bootstrap/css/bootstrap.css" rel="stylesheet">
+<script src="../../jquery-3.3.1.min.js"></script>
+<script src="../../bootstrap/js/bootstrap.js"></script>
+</head>
+<body>
+
+<div class="container">
+<img src="../../top.jpg">
+<p ALIGN=CENTER class="h5"><span>Сложение 2-х двухзначных чисел с однозначным (устно)</span></p><BR>
+<div class="left">
+  <div id="zadanie" class="h5">
+	<span id="x" class="variable"></span>
+	<span> + </span>
+	<span id="y" class="variable"></span>
+	<span> + </span>
+	<span id="e" class="variable"></span>
+	<span> = </span>
+	<input type="text" id="answer" />
+	<input type="submit" value="Проверить" onclick="check()" />
+  </div>
+<p  class="h5">
+<span id="result"></span><br>
+<span>Количество ошибок:  </span>
+<span id="z" class="variable"></span><BR>
+<span id="ostalosSoobshenie">Осталось примеров:  </span>
+<span id="d" class="variable"></span><BR><BR>
+<A HREF="../../index.html">На главную</A><BR>
+</p>
+</div>
+<div class="right" >
+	Подсказка:<BR><BR>
+	если 72+19+8 тогда: <BR>1) 72+8=80<BR> 2) 80+19=99<BR><BR><BR>
+	если 35+21+15 тогда: <BR>1) 35+15=50<BR> 2) 50+21=71
+</div>
+</div>
+
+
+
+<script>
+
+	
+	var xElem = document.getElementById("x");
+	var yElem = document.getElementById("y");
+	var zElem = document.getElementById("z");                 //счетчик ошибок
+    var dElem = document.getElementById("d");                //счетчик оставшихся заданий
+	var eElem = document.getElementById("e");                //3-е слогаемое
+	var answerElem = document.getElementById("answer");     //ответ
+	answerElem.onkeypress = handle;                        //подпрограмма возможностью пользования клавиши enter
+	
+	// init global variables
+	var x1 = randomInteger(1, 9),  //ввод первоначыльных данных
+	    x2 = randomInteger(0, 9),
+		x = 10*x1+x2,              // первое слогаемое
+ 	    y1 = randomInteger(1, 9),  
+	    y2 = randomInteger(0, 9),
+		y = 10*y1+y2,              // второе слогаемое
+	    e = 10-x2
+		d = 20,
+		z = 0,
+		counter = 0;
+	
+	initElems();                 //присвоение переменным значения для вывода на экран
+	
+	
+
+	function check() {
+		var answer = answerElem.value;
+		answer = parseInt(answer, 10);
+				
+		if (x+y+e==answer) {
+			document.getElementById("result").innerHTML = "Верно";
+            document.getElementById("answer").value = "";
+            d = d-1;
+			counter = counter + 1;
+            setValues();
+		} else {
+			document.getElementById("result").innerHTML = "Не верно";
+			document.getElementById("answer").value = "";
+            z = z+1; //увеличение счетчика ошибок
+		}
+        if (d == 0) {
+			document.getElementById("zadanie").style.display = "none";
+			document.getElementById("result").innerHTML = "Отлично! Тест пройден!";
+			document.getElementById("ostalosSoobshenie").innerHTML = "Решено примеров: ";
+			d = counter;
+		}   
+		initElems();              //вызывается функция чтобы отобразить данные на экране
+	}
+	
+	function setValues() {        //функция для смены множителей 
+		x1 = randomInteger(1, 9);  //ввод первоначыльных данных
+	    x2 = randomInteger(0, 9);
+		x = 10*x1+x2;              // первое слогаемое
+ 	    y1 = randomInteger(1, 9);  
+	    y2 = randomInteger(0, 9);
+		y = 10*y1+y2;  		// второе слогаемое
+		e = 10-x2;
+	}
+	
+	function handle(event) {      //функция для возможности ввода клавишей enter совместно с кнопкой "проверить"
+		if (event.keyCode == 13) {
+			check();
+		}
+	}
+
+	function initElems() {          //функция отображения данных на экран
+		xElem.innerHTML = x;	// первое слагаемое
+		yElem.innerHTML = y;	// второе слагаемое
+		eElem.innerHTML = e;	// третье слагаемое
+		zElem.innerHTML = z;    // количество ошибок
+		dElem.innerHTML = d;    // счетчик
+      }
+	function randomInteger(min, max) {
+		var rand = min - 0.5 + Math.random() * (max - min + 1)
+		rand = Math.round(rand);
+		return rand;
+	}
+</script>
+</div>
+</body>
+</html>
+

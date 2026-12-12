@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="../../style.css" rel="stylesheet">
+<link href="../../bootstrap/css/bootstrap.css" rel="stylesheet">
+<script src="../../jquery-3.3.1.min.js"></script>
+<script src="../../bootstrap/js/bootstrap.js"></script>
+<title>Задачи на  части числа (сборные, продолжение 1)</title>
+</head>
+<body>
+
+<div class="wrapper">
+	<div class="container">
+		<img src="../../top.jpg">
+
+		<p  class="h6"><span>Задачи на  части числа (сборные, продолжение 1)</span></p><BR>
+
+		<div class="row">
+			<div class="col-sm-6">
+				<div id="zadanie" class="h6">
+					<!-- <span>Если </span> -->
+					<span id="equation" class="variable"></span><BR>
+					<!-- <span>, тогда x = </span> -->
+					<input type="text" id="answer" size="10"/>
+					<input type="submit" value="Проверить" onclick="check()" />
+				</div>
+				<BR>
+				<p  class="h6">
+				<span id="result"></span><br>
+				<span>Количество ошибок: </span>
+				<span id="z" class="variable"></span><BR>
+				<span id="reschenoSoobshenie">Решено примеров: </span>
+				<span id="counter" class="variable"></span><BR>
+				<span id="ostalosSoobshenie">Осталось примеров:</span> 
+				<span id="d" class="variable"></span>
+				</p>
+				Следующее :<BR>
+				<A HREF="fractions15.html"></A><BR><BR>
+				
+				<div class="h6"><A HREF="../../index.html"> Главная</A></div><BR>
+			</div>
+
+			<div class="col-sm-6">
+				Решение задачи:<BR><BR>
+				<span id="help"></span>	
+			</div>
+		</div>
+	</div>
+
+	<footer><div>&copy;  Владимир Спирин, 2019-2022, e-mail:  <a href='mailto:vspiri@mail.ru'>vspiri@mail.ru</a></div></footer>
+</div>
+<!-- <A HREF="" id="link">Главная</A><BR> -->
+<script>
+
+	var equationElem = document.getElementById('equation'),
+		answerElem = document.getElementById('answer'),
+		resultElem = document.getElementById('result'),
+		zadanieElem = document.getElementById('zadanie'),
+		ostalosSoobshenieElem = document.getElementById('ostalosSoobshenie'),
+		zElem = document.getElementById("z"),
+		dElem = document.getElementById("d"),
+		counterElem = document.getElementById("counter"),    //счетчик оставшихся заданий
+		helpElem = document.getElementById("help"),
+		
+		// текущее уравнение
+		currentEquation,
+		
+		d = 12, // счетчик оставшихся примеров
+		z = 0, // счетчик ошибок
+		counter = 0; // счетчик решенных примеров
+	
+	answerElem.onkeypress = handle;
+	
+	generateEquation();
+	viewEquation();
+	viewInfo();
+	
+	function check() {
+		var answer = answerElem.value;
+		if (currentEquation.trueAnswer==answer) {         // как применить фунуцию 
+		//if (x==answer) {         // как применить фунуцию 
+			resultElem.innerHTML = "Верно";
+            d = d-1;
+			counter = counter + 1;
+            generateEquation();
+			viewEquation();
+		} else {
+			resultElem.innerHTML = "Не верно";
+            z = z + 1; //увеличение счетчика ошибок
+		}
+		
+		answerElem.value = "";
+		
+		if (d == 0) {
+			zadanieElem.style.display = "none";
+			resultElem.innerHTML = "Молодец! Тест пройден!";
+			ostalosSoobshenieElem.innerHTML = "Количество решенных примеров: ";
+			d = counter;
+		}
+		viewInfo();
+		
+	}
+	
+	// СГЕНЕНИРИРОВАТЬ УРАВНЕНИЕ
+	function generateEquation() {
+		if (counter < 1) {
+			currentEquation = getEquation_1();
+		} else if (counter < 2){
+			currentEquation = getEquation_2();
+		} else if (counter < 3){
+			currentEquation = getEquation_3();
+		} else if (counter < 4){
+			currentEquation = getEquation_4();
+		} else if (counter < 5){
+			currentEquation = getEquation_5();
+		} else if (counter < 6){
+			currentEquation = getEquation_6();
+		} else if (counter < 7){
+			currentEquation = getEquation_7();
+		} else if (counter < 8){
+			currentEquation = getEquation_8();
+		} else if (counter < 9){
+			currentEquation = getEquation_9();
+		} else if (counter < 10){
+			currentEquation = getEquation_10();
+		} else if (counter < 11){
+			currentEquation = getEquation_11();
+		} else {
+			currentEquation = getEquation_12();
+		}
+	}
+		
+	
+	function handle(event) {      //функция для возможности ввода клавишей enter совместно с кнопкой "проверить"
+		if (event.keyCode == 13) {
+			check();
+		}
+	}
+
+	function viewEquation() {
+		equationElem.innerHTML = currentEquation.content;	// вывод на экран уравнения
+		helpElem.innerHTML = currentEquation.help;
+
+    }
+	
+	function viewInfo() {
+		zElem.innerHTML = z;        // вывод на экран количества оставшихся примеров
+		dElem.innerHTML = d;		// вывод на экран 
+		counterElem.innerHTML = counter; //счетчик решенных примеров
+	}
+	
+	function randomInteger(min, max) {
+		var rand = min - 0.5 + Math.random() * (max - min + 1)
+		rand = Math.round(rand);
+		return rand;
+	}
+	
+	
+			// В саду  c  деревьев, из них 1/b часть - яблони. Сколько в саду остальных деревьев?   !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_1() {
+		var equation = {};
+		var a = randomInteger(4, 9),  //ввод первоначальных данных
+		    b = randomInteger(2, 9),
+			c = a*b,
+	//		d = a+c,
+			x = c-a;
+			
+		equation.content = 'В саду ' + c + ' дерева(ьев), из них 1/'+b+ ' часть - яблони. <BR>Сколько в саду остальных деревьев? ';
+		equation.trueAnswer = x;
+		equation.help = '<BR>1) Найти, сколько в саду яблонь.<BR>2) От общего количества деревьев отнять количество яблонь.'; 
+		return equation;
+		
+	}
+	// В саду   1/b часть всех деревьев - яблони. Сколько в саду остальных деревьев, если яблонь a?   !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_2() {
+		var equation = {};
+		var a = randomInteger(4, 9),  //ввод первоначальных данных
+		    b = randomInteger(2, 9),
+			c = a*b,
+	//		d = a+c,
+			x = c-a;
+			
+		equation.content = 'В саду   1/'+b+' часть всех деревьев - яблони. <BR>Сколько в саду остальных деревьев, <BR>если яблонь '+a+' штук? ';
+		equation.trueAnswer = x;
+		equation.help = '1) Найти, сколько  в саду будет всего деревьев. <BR>2) От общего количества деревьев отнять количество яблонь.';
+		return equation;
+		
+	}
+	// В саду  d  деревьев, из них c/b части - яблони. Сколько в саду остальных деревьев?   !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_3() {
+		var equation = {};
+		var a = randomInteger(2, 9),  //значение одной части 
+		    b = randomInteger(5, 9),  //количество частей в числе
+			c = randomInteger(2, 4),  //числитель дроби
+			d = a*b,                  //значение целого числа
+			e = a*c,                  //значении дроби
+			x = d-e;
+			
+		equation.content = 'В саду ' + d + ' дерева(ьев), из них ' + c + '/' + b + '  части  - яблони. <BR>Сколько в саду остальных деревьев?';
+		equation.trueAnswer = x;
+		equation.help = 'Вариант 1:<BR>1) Найти, сколько в саду яблонь.<BR>2) От общего количества деревьев отнять количество яблонь.<BR><BR>Вариант 2:<BR>1) Найти, чему равна одна часть: <BR>' 
+		+ d + ' : ' + b + ' = ' + a + ' - деревьев приходится на одну часть<BR> 2) Найти, сколько частей приходится на все остальные деревья:<BR>1 - '
+		+ c + '/' + b + ' = '+(b-c)+'/'+b+ ' части(ей) приходится на остальные деревья <BR>   3) Найти количество всех остальных деревьев:<BR>'+(b-c)+' * '+a+' =  '+(d-e)+' -  остальных деревьев';
+		return equation;
+		
+	}
+	// В саду   c/b части всех деревьев - яблони. Сколько в саду остальных деревьев, если яблонь e?   !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_4() {
+		var equation = {};
+		var a = randomInteger(2, 9),  //значение одной части 
+		    b = randomInteger(5, 9),  //количество частей в числе
+			c = randomInteger(2, 4),  //числитель дроби
+			d = a*b,                  //значение целого числа
+			e = a*c,                  //значении дроби
+			x = d-e;
+			
+		equation.content = 'В саду ' + c + '/' + b + ' часть всех деревьев - яблони. <BR>Сколько в саду остальных деревьев, <BR>если яблонь ' + e + '  штук? ';
+		equation.trueAnswer = x;
+		equation.help = 'Вариант 1:<BR>1) Найти, сколько в саду всех деревьев.<BR>2) От общего количества деревьев отнять количество яблонь.<BR><BR>Вариант 2:<BR>1) Найти, чему равна одна часть: <BR>' 
+		+ e + ' : ' + c + ' = ' + a + ' - деревьев приходится на одну часть<BR> 2) Найти, сколько частей приходится на все остальные деревья:<BR>1 - '
+		+ c + '/' + b + ' = '+(b-c)+'/'+b+ ' <BR>   2) Найти количество всех остальных деревьев:<BR>'+(b-c)+' * '+a+' =  '+(d-e)+' остальных деревьев';
+		return equation;
+		
+	}
+	// В книге   c  страниц. Саша прочитал 1/b часть книги. Сколько страниц осталось прочитать Саше?!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_5() {
+		var equation = {};
+		var a = randomInteger(4, 9),  //ввод первоначальных данных
+		    b = randomInteger(2, 9),
+			c = a*b,
+	//		d = a+c,
+			x = c-a;
+			
+		equation.content = 'В книге ' + c + ' страниц(ы). <BR>Саша прочитал 1/'+b+ ' часть книги. <BR>Сколько страниц осталось прочитать Саше? ';
+		equation.trueAnswer = x;
+		equation.help = ' ';
+		return equation;
+		
+	}
+	
+	// Саша прочитал  1/b часть книги. Сколько страниц осталось прочитать Саше, если Саша прочитал a страниц?   !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_6() {
+		var equation = {};
+		var a = randomInteger(4, 9),  //ввод первоначальных данных
+		    b = randomInteger(2, 9),
+			c = a*b,
+	//		d = a+c,
+			x = c-a;
+			
+		equation.content = 'Саша прочитал  1/'+b+'  часть книги. <BR>Сколько страниц осталось прочитать Саше,<BR>если Саша прочитал '+a+' страниц? ';
+		equation.trueAnswer = x;
+		equation.help = ' ';
+		return equation;
+		
+	}
+	
+	// В книге   d  страниц. Саша прочитал c/b части книги. Сколько страниц осталось прочитать Саше?!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_7() {
+		var equation = {};
+		var a = randomInteger(2, 9),  //значение одной части 
+		    b = randomInteger(5, 9),  //количество частей в числе
+			c = randomInteger(2, 4),  //числитель дроби
+			d = a*b,                  //значение целого числа
+			e = a*c,                  //значении дроби
+			x = d-e;
+			
+		equation.content = 'В книге ' + d + ' страниц. <BR>Саша прочитал ' + c + '/' + b + '  части книги. <BR>Сколько страниц осталось прочитать Саше? ';
+		equation.trueAnswer = x;
+		equation.help = ' ';
+		return equation;
+		
+	}
+	
+	// Саша прочитал  c/b части книги. Сколько страниц осталось прочитать Саше, если Саша прочитал e страниц?   !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_8() {
+		var equation = {};
+		var a = randomInteger(2, 9),  //значение одной части 
+		    b = randomInteger(5, 9),  //количество частей в числе
+			c = randomInteger(2, 4),  //числитель дроби
+			d = a*b,                  //значение целого числа
+			e = a*c,                  //значении дроби
+			x = d-e;
+			
+		equation.content = 'Саша прочитал ' + c + '/' + b + ' части книги. <BR>Сколько страниц осталось прочитать Саше, <BR>если Саша прочитал ' + e + ' страниц ? ';
+		equation.trueAnswer = x;
+		equation.help = ' ';
+		return equation;
+		
+	}
+	
+	// У Кости было    c  рублей. Он потратил 1/b этих денег. Сколько рублей осталось у  Кости?!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_9() {
+		var equation = {};
+		var a = randomInteger(4, 9),  //ввод первоначальных данных
+		    b = randomInteger(2, 9),
+			c = a*b,
+	//		d = a+c,
+			x = c-a;
+			
+		equation.content = 'У Кости было ' + c + ' рубля(ей). Он потратил 1/'+b+ ' этих денег. <BR>Сколько рублей осталось у  Кости? ';
+		equation.trueAnswer = x;
+		equation.help = ' ';
+		return equation;
+		
+	}
+	
+	
+	
+	
+
+	
+	// Костя потратил   1/'+b+'  часть своих денег на покупку книги. Сколько рублей осталось у  Кости , если книга стоит  '+a+' рубля(ей)? !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_10() {
+		var equation = {};
+		var a = randomInteger(4, 9),  //ввод первоначальных данных
+		    b = randomInteger(2, 9),
+			c = a*b,
+	//		d = a+c,
+			x = c-a;
+			
+		equation.content = 'Костя потратил   1/'+b+'  часть своих денег на покупку книги. <BR>Сколько рублей осталось у  Кости , <BR>если книга стоит  '+a+' рубля(ей)? ';
+		equation.trueAnswer = x;
+		equation.help = ' ';
+		return equation;
+		
+	}
+	
+	
+	// У Кости было    d  рублей. Он потратил c/b части этих денег. Сколько рублей осталось у  Кости?!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_11() {
+		var equation = {};
+		var a = randomInteger(2, 9),  //значение одной части 
+		    b = randomInteger(5, 9),  //количество частей в числе
+			c = randomInteger(2, 4),  //числитель дроби
+			d = a*b,                  //значение целого числа
+			e = a*c,                  //значении дроби
+			x = d-e;
+			
+		equation.content = 'У Кости было ' + d + ' рубля(ей). <BR>Он потратил ' + c + '/' + b + '  части этих денег. <BR>Сколько рублей осталось у  Кости? ';
+		equation.trueAnswer = x;
+		equation.help = ' ';
+		return equation;
+		
+	}
+	
+	
+	
+	
+	// Костя потратил   c/b  части своих денег на покупку книги. Сколько рублей осталось у  Кости , если книга стоит  e рубля(ей)? !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_12() {
+		var equation = {};
+		var a = randomInteger(2, 9),  //значение одной части 
+		    b = randomInteger(5, 9),  //количество частей в числе
+			c = randomInteger(2, 4),  //числитель дроби
+			d = a*b,                  //значение целого числа
+			e = a*c,                  //значении дроби
+			x = d-e;
+			
+		equation.content = 'Костя потратил ' + c + '/' + b + ' части своих денег на покупку книги. <BR>Сколько рублей осталось у  Кости, <BR>если книга стоит ' + e + ' рубля(ей) ? ';
+		equation.trueAnswer = x;
+		equation.help = ' ';
+		return equation;
+		
+	}
+	
+
+</script>
+</body>
+</html>

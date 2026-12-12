@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link href="../../style.css" rel="stylesheet">
+<link href="../../bootstrap/css/bootstrap.css" rel="stylesheet">
+<script src="../../jquery-3.3.1.min.js"></script>
+<script src="../../bootstrap/js/bootstrap.js"></script>
+<meta charset="utf-8">
+<title>Уравнение в два действия (сложение и умножение) </title>
+</head>
+<body>
+<div class="container">
+<img src="../../top.jpg">
+
+<p ALIGN=CENTER  class="h5"><span>Тренажер решений уравнений в два действия (сложение и умножение)</span></p><BR>
+
+<div class="left">
+	<div id="zadanie" class="h5">
+		<span>Если </span>
+		<span id="equation" class="variable"></span>
+		<span>, тогда x = </span>
+		<input type="text" id="answer" />
+		<input type="submit" value="Проверить" onclick="check()" />
+	</div>
+
+<div class="h5">
+	<span id="result"></span><BR>
+	<span>Количество ошибок:</span>
+	<span id="z" class="variable"></span><br>
+	<span id="ostalosSoobshenie">Количество оставшихся примеров:</span>
+	<span id="d" class="variable"></span><BR><BR>
+	
+
+</div>
+Следующее :<BR>
+ <A HREF="universal_training22.html">Решение уравнений в два действия (вычитание и деление )</A><BR><BR>
+ <div class="h5">	<A HREF="../../index.html"> Главная</A></div><BR>
+</div>
+
+<div class="right">
+	Подсказка:<BR><BR>
+	если 2x+3=9 тогда <BR>1) 2x=9-3=6<BR> 2) x=6:2=1<BR><BR><BR>
+	если 5*(x-3)=30 тогда <BR>1) x-3=30:5=6<BR> 2) x=6+3=9<BR>
+</div>
+</div>
+
+
+<!-- <A HREF="" id="link">Главная</A><BR> -->
+<script>
+
+	var equationElem = document.getElementById('equation'),
+		answerElem = document.getElementById('answer'),
+		resultElem = document.getElementById('result'),
+		zadanieElem = document.getElementById('zadanie'),
+		ostalosSoobshenieElem = document.getElementById('ostalosSoobshenie'),
+		zElem = document.getElementById("z"),
+		dElem = document.getElementById("d"),
+		
+		// текущее уравнение
+		currentEquation,
+		
+		d = 18, // счетчик оставшихся примеров
+		z = 0, // счетчик ошибок
+		counter = 0; // счетчик решенных примеров
+	
+	answerElem.onkeypress = handle;
+	
+	generateEquation();
+	viewEquation();
+	viewInfo();
+	
+	function check() {
+		var answer = answerElem.value;
+		if (currentEquation.trueAnswer==answer) {         // как применить фунуцию 
+		//if (x==answer) {         // как применить фунуцию 
+			resultElem.innerHTML = "Верно";
+            d = d-1;
+			counter = counter + 1;
+            generateEquation();
+			viewEquation();
+		} else {
+			resultElem.innerHTML = "Не верно";
+            z = z + 1; //увеличение счетчика ошибок
+		}
+		
+		answerElem.value = "";
+		
+		if (d == 0) {
+			zadanieElem.style.display = "none";
+			resultElem.innerHTML = "Молодец! Тест пройден!";
+			ostalosSoobshenieElem.innerHTML = "Количество решенных примеров: ";
+			
+			// ?????????????????????????????????????????
+			d = counter;
+		}
+		viewInfo();
+		
+	}
+	
+	// СГЕНЕНИРИРОВАТЬ УРАВНЕНИЕ
+	function generateEquation() {
+		if (d > 15) {
+			currentEquation = getEquation_1();
+		} else if (d > 12){
+			currentEquation = getEquation_2();
+		} else if (d > 9){
+			currentEquation = getEquation_3();
+		} else if (d > 6){
+			currentEquation = getEquation_4();
+		} else if (d > 3){
+			currentEquation = getEquation_5();
+		} else {
+			currentEquation = getEquation_6();
+		}
+	}
+		
+	
+	function handle(event) {      //функция для возможности ввода клавишей enter совместно с кнопкой "проверить"
+		if (event.keyCode == 13) {
+			check();
+		}
+	}
+
+	function viewEquation() {
+		equationElem.innerHTML = currentEquation.content;	// вывод на экран уравнения
+    }
+	
+	function viewInfo() {
+		zElem.innerHTML = z;        // вывод на экран количества оставшихся примеров
+		dElem.innerHTML = d;		// вывод на экран 
+	}
+	
+	function randomInteger(min, max) {
+		var rand = min - 0.5 + Math.random() * (max - min + 1)
+		rand = Math.round(rand);
+		return rand;
+	}
+	
+	
+	// RENAME ax+b=c!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_1() {
+		var equation = {};
+		var a = randomInteger(3, 6),  //ввод первоначальных данных
+		    x = randomInteger(0, 10),
+			b = randomInteger(2, 10),  //ввод первоначальных данных
+			c = a*x+b;
+			
+		equation.content = a + 'x + ' + b +' = ' +c;
+		equation.trueAnswer = x;
+		return equation;
+		
+	}
+	
+	// RENAME a+bx=c !!!!!!!!!
+	function getEquation_2() {
+		var equation = {};
+		var a = randomInteger(2, 10),
+		    x = randomInteger(2, 10),  //ввод первоначыльных данных
+			b = randomInteger(2, 10),
+			c = a + b*x;
+		equation.content = a + ' + ' + b +'x '  + ' = ' + c;
+		equation.trueAnswer = x;
+		return equation;
+	}
+	// RENAME (a+x)*b=c !!!!!!!
+	function getEquation_3() {
+		var equation = {};
+		var a = randomInteger(2, 10),
+		    x = randomInteger(2, 10),  //ввод первоначыльных данных
+			b = randomInteger(2, 10),
+			c = (a +x) * b;
+		equation.content = '(' + a +' + x)  * ' + b +  ' = ' + c;
+		equation.trueAnswer = x;
+		return equation;
+	}
+    // RENAME a*(b+x)=c!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_4() {
+		var equation = {};
+		var a = randomInteger(2, 10),//ввод первоначальных данных
+		    b = randomInteger(2, 10),
+		    x = randomInteger(2, 10),
+			c = a*(b+x);
+		equation.content = a + ' * (' + b + ' + x) =  ' + c ;
+		equation.trueAnswer = x;
+		return equation;
+		
+	}
+	
+	// RENAME (a-x)*b=c
+	function getEquation_5() {
+		var equation = {};
+		var a0 = randomInteger(2, 10),//ввод первоначальных данных
+		   	x = randomInteger(0, 10),  //ввод первоначыльных данных
+			a = a0 + x,
+			b = randomInteger(2, 10),
+			c = (a-x)*b;
+		equation.content =  '(' + a +' - x)  * ' + b +  ' = ' + c;
+		equation.trueAnswer = x;
+		return equation;
+	}
+	// RENAME a*(x-b)=c
+	function getEquation_6() {
+		var equation = {};
+		var a = randomInteger(2, 10),
+		    a0 = randomInteger(2, 10),
+			b = randomInteger(2, 10),
+			x = a0+b,  //ввод первоначыльных данных
+			c = a*(x-b);
+		equation.content = a + ' * ( x  - ' +b + ') =  ' + c ;
+		equation.trueAnswer = x;
+		return equation;
+	}
+	
+</script>
+</body>
+</html>

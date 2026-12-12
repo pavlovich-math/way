@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="../../../style.css" rel="stylesheet">
+<link href="../../../bootstrap/css/bootstrap.css" rel="stylesheet">
+<script src="../../../jquery-3.3.1.min.js"></script>
+<script src="../../../bootstrap/js/bootstrap.js"></script>
+<title>Единицы  обьёма</title>
+</head>
+<body>
+
+<div class="wrapper">
+	<div class="container">
+		<img src="../../../top.jpg">
+
+		<p  class="h6"><span>Единицы обьёма</span></p><BR>
+
+		<div class="row">
+			<div class="col-sm-6">
+				<div id="zadanie" class="h6">
+					<!-- <span>Если </span> -->
+					<span id="equation" class="variable"></span>
+					<!-- <span>, тогда x = </span> -->
+					<input type="text" id="answer" size="10"/>
+					<span id="metrica"></span>	
+					<input type="submit" value="Проверить" onclick="check()" />
+				</div>
+				<BR>
+				<p  class="h6">
+				<span id="result"></span><br>
+				<span>Количество ошибок: </span>
+				<span id="z" class="variable"></span><BR>
+				<span id="reschenoSoobshenie">Решено примеров: </span>
+				<span id="counter" class="variable"></span><BR>
+				<span id="ostalosSoobshenie">Осталось примеров:</span> 
+				<span id="d" class="variable"></span>
+				</p>
+				Следующее :<BR>
+				<A HREF="cuboid12.html"></A><BR><BR>
+
+				<div class="h6"><A HREF="../../../index.html"> Главная</A></div><BR>
+			</div>
+
+			<div class="col-sm-6">
+				Подсказка:<BR><BR>
+				<span id="help"></span>	
+			</div>
+		</div>
+	</div>
+
+	<footer><div>&copy;  Владимир Спирин, 2019-2022, e-mail:  <a href='mailto:vspiri@mail.ru'>vspiri@mail.ru</a></div></footer>
+</div>
+<!-- <A HREF="" id="link">Главная</A><BR> -->
+<script>
+
+	var equationElem = document.getElementById('equation'),
+		answerElem = document.getElementById('answer'),
+		resultElem = document.getElementById('result'),
+		zadanieElem = document.getElementById('zadanie'),
+		ostalosSoobshenieElem = document.getElementById('ostalosSoobshenie'),
+		zElem = document.getElementById("z"),
+		dElem = document.getElementById("d"),
+		counterElem = document.getElementById("counter"),    //счетчик оставшихся заданий
+		helpElem = document.getElementById("help"),
+		metricaElem = document.getElementById("metrica"),
+		// текущее уравнение
+		currentEquation,
+		
+		d = 19, // счетчик оставшихся примеров
+		z = 0, // счетчик ошибок
+		counter = 0; // счетчик решенных примеров
+	
+	answerElem.onkeypress = handle;
+	
+	generateEquation();
+	viewEquation();
+	viewInfo();
+	
+	function check() {
+		var answer = answerElem.value;
+		if (currentEquation.trueAnswer==answer) {         // как применить фунуцию 
+		//if (x==answer) {         // как применить фунуцию 
+			resultElem.innerHTML = "Верно";
+            d = d-1;
+			counter = counter + 1;
+            generateEquation();
+			viewEquation();
+		} else {
+			resultElem.innerHTML = "Не верно";
+            z = z + 1; //увеличение счетчика ошибок
+		}
+		
+		answerElem.value = "";
+		
+		if (d == 0) {
+			zadanieElem.style.display = "none";
+			resultElem.innerHTML = "Молодец! Тест пройден!";
+			ostalosSoobshenieElem.innerHTML = "Количество решенных примеров: ";
+			d = counter;
+		}
+		viewInfo();
+		
+	}
+	
+	// СГЕНЕНИРИРОВАТЬ УРАВНЕНИЕ
+	function generateEquation() {
+		if (counter < 3) {
+			currentEquation = getEquation_1();
+		} else if (counter < 6){
+			currentEquation = getEquation_2();
+		} else if (counter < 8){
+			currentEquation = getEquation_3();
+		} else if (counter < 10){
+			currentEquation = getEquation_4();
+		} else if (counter < 12){
+			currentEquation = getEquation_5();
+		} else if (counter < 14){
+			currentEquation = getEquation_6();
+		} else if (counter < 16){
+			currentEquation = getEquation_7();
+		} else {
+			currentEquation = getEquation_8();
+		}
+	}
+		
+	
+	function handle(event) {      //функция для возможности ввода клавишей enter совместно с кнопкой "проверить"
+		if (event.keyCode == 13) {
+			check();
+		}
+	}
+
+	function viewEquation() {
+		equationElem.innerHTML = currentEquation.content;	// вывод на экран уравнения
+		metricaElem.innerHTML = currentEquation.metrica;
+		helpElem.innerHTML = currentEquation.help;
+
+    }
+	
+	function viewInfo() {
+		zElem.innerHTML = z;        // вывод на экран количества оставшихся примеров
+		dElem.innerHTML = d;		// вывод на экран 
+		counterElem.innerHTML = counter; //счетчик решенных примеров
+	}
+	
+	function randomInteger(min, max) {
+		var rand = min - 0.5 + Math.random() * (max - min + 1)
+		rand = Math.round(rand);
+		return rand;
+	}
+	
+	
+	// сантиметры кубические в дециметры кубические
+	function getEquation_1() {
+		var equation = {};
+		var a1 = randomInteger(1, 19),  //ввод первоначальных данных
+		    a2=0.1,
+			a3 = a1*a2,
+		    a=Math.round((a3)*10)/10,
+			b = a*1000,
+			
+			x = a;
+			
+		equation.content = +b+ ' см<sup>3</sup> = ';
+		equation.trueAnswer = x;
+		equation.metrica = 'дм<sup>3</sup> '; //ввод единицы измерения в условие задачи
+		equation.help = '1 м<sup>3</sup> = 1000 дм<sup>3</sup>, <BR>1 дм = 1000 см<sup>3</sup>, <BR>1см = 1000 мм<sup>3</sup><BR><BR> 1мм<sup>3</sup> = 0,001 см<sup>3</sup>,<BR>1 см<sup>3</sup> =  0,001 дм<sup>3</sup> , <BR>1 дм<sup>3</sup> = 0,001 м<sup>3</sup><BR><BR>	Чтобы из кубических сантиметров получить кубические дециметры нужно количество кубических сантиметров разделить на 1000.';
+		return equation;
+		
+	}
+		// сантиметры кубические в дециметры кубические
+	function getEquation_2() {
+		var equation = {};
+		var a1 = randomInteger(1, 19),  //ввод первоначальных данных
+		    a2=0.01,
+			a3 = a1*a2,
+			a=Math.round((a3)*100)/100,
+			b = a*1000,
+			
+			x = a;
+			
+		equation.content = +b+ ' см<sup>3</sup> = ';
+		equation.trueAnswer = x;
+		equation.metrica = 'дм<sup>3</sup> '; //ввод единицы измерения в условие задачи
+		equation.help = '1 м<sup>3</sup> = 1000 дм<sup>3</sup>, <BR>1 дм = 1000 см<sup>3</sup>, <BR>1см = 1000 мм<sup>3</sup><BR><BR> 1мм<sup>3</sup> = 0,001 см<sup>3</sup>,<BR>1 см<sup>3</sup> =  0,001 дм<sup>3</sup> , <BR>1 дм<sup>3</sup> = 0,001 м<sup>3</sup><BR><BR>	Чтобы из кубических сантиметров получить кубические дециметры нужно количество кубических сантиметров разделить на 1000.';
+		return equation;
+		
+	}
+		// сантиметры кубические в милиметры  кубические
+	function getEquation_3() {
+		var equation = {};
+		var a1 = randomInteger(1, 19),  //ввод первоначальных данных
+		    a2=0.1,
+			a3 = a1*a2,
+			a=Math.round((a3)*10)/10,
+			b1 = a*1000,
+			//b=Math.round((b1)*10)/10,
+			
+			x = b;
+			
+		equation.content = +a+ ' см<sup>3</sup> = ';
+		equation.trueAnswer = x;
+		equation.metrica = 'мм<sup>3</sup> '; //ввод единицы измерения в условие задачи
+		equation.help = '1 м<sup>3</sup> = 1000 дм<sup>3</sup>, <BR>1 дм = 1000 см<sup>3</sup>, <BR>1см = 1000 мм<sup>3</sup><BR><BR> 1мм<sup>3</sup> = 0,001 см<sup>3</sup>,<BR>1 см<sup>3</sup> =  0,001 дм<sup>3</sup> , <BR>1 дм<sup>3</sup> = 0,001 м<sup>3</sup><BR><BR>	Чтобы из кубических сантиметров получить кубические милиметры нужно количество кубических сантиметров умножить на 1000.';
+		return equation;
+		
+	}
+		// милиметры кубические в сантиметры  кубические
+	function getEquation_4() {
+		var equation = {};
+		var a1 = randomInteger(1, 19),  //ввод первоначальных данных
+		    a2=0.1,
+			a3 = a1*a2,
+			a=Math.round((a3)*10)/10,
+			b = a*1000,
+			
+			x = a;
+			
+		equation.content = +b+ ' мм<sup>3</sup> = ';
+		equation.trueAnswer = x;
+		equation.metrica = 'см<sup>3</sup> '; //ввод единицы измерения в условие задачи
+		equation.help = '1 м<sup>3</sup> = 1000 дм<sup>3</sup>, <BR>1 дм = 1000 см<sup>3</sup>, <BR>1см = 1000 мм<sup>3</sup><BR><BR> 1мм<sup>3</sup> = 0,001 см<sup>3</sup>,<BR>1 см<sup>3</sup> =  0,001 дм<sup>3</sup> , <BR>1 дм<sup>3</sup> = 0,001 м<sup>3</sup><BR><BR>	Чтобы из кубических милиметров получить кубические сантиметры нужно количество кубических милметров разделить на 1000.';
+		return equation;
+		
+	}
+		// метры кубические в дециметры  кубические
+	function getEquation_5() {
+		var equation = {};
+		var a1 = randomInteger(1, 29),  //ввод первоначальных данных
+		    a2=0.01,
+			a3 = a1*a2,
+			a=Math.round((a3)*100)/100,
+			b = a3*1000,
+			
+			x = b;
+			
+		equation.content = +a+ ' м<sup>3</sup> = ';
+		equation.trueAnswer = x;
+		equation.metrica = 'дм<sup>3</sup> '; //ввод единицы измерения в условие задачи
+		equation.help = '1 м<sup>3</sup> = 1000 дм<sup>3</sup>, <BR>1 дм = 1000 см<sup>3</sup>, <BR>1см = 1000 мм<sup>3</sup><BR><BR> 1мм<sup>3</sup> = 0,001 см<sup>3</sup>,<BR>1 см<sup>3</sup> =  0,001 дм<sup>3</sup> , <BR>1 дм<sup>3</sup> = 0,001 м<sup>3</sup><BR><BR>	Чтобы из кубических метров получить кубические дециметры нужно количество кубических метров умножить на 1000.';
+		return equation;
+		
+	}
+		// метры кубические в дециметры  кубические
+	function getEquation_6() {
+		var equation = {};
+		var a1 = randomInteger(1, 19),  //ввод первоначальных данных
+		    a2=0.1,
+			a3 = a1*a2,
+			a =Math.round((a3)*10)/10,
+			b1 = a3*1000,
+			
+			x = b;
+			
+		equation.content = +a+ ' м<sup>3</sup> = ';
+		equation.trueAnswer = x;
+		equation.metrica = 'дм<sup>3</sup> '; //ввод единицы измерения в условие задачи
+		equation.help = '1 м<sup>3</sup> = 1000 дм<sup>3</sup>, <BR>1 дм = 1000 см<sup>3</sup>, <BR>1см = 1000 мм<sup>3</sup><BR><BR> 1мм<sup>3</sup> = 0,001 см<sup>3</sup>,<BR>1 см<sup>3</sup> =  0,001 дм<sup>3</sup> , <BR>1 дм<sup>3</sup> = 0,001 м<sup>3</sup><BR><BR>	Чтобы из кубических метров получить кубические дециметры нужно количество кубических метров умножить на 1000.';
+		return equation;
+		
+	}
+		// метры кубические в дециметры  кубические
+	function getEquation_7() {
+		var equation = {};
+		var a1 = randomInteger(1, 9),  //ввод первоначальных данных
+		    a2=0.001,
+			a3 = a1*a2,
+			a =Math.round((a3)*1000)/1000,
+			b = a*1000,
+			
+			x = b;
+			
+		equation.content = +a+ ' м<sup>3</sup> = ';
+		equation.trueAnswer = x;
+		equation.metrica = 'дм<sup>3</sup> '; //ввод единицы измерения в условие задачи
+		equation.help = '1 м<sup>3</sup> = 1000 дм<sup>3</sup>, <BR>1 дм = 1000 см<sup>3</sup>, <BR>1см = 1000 мм<sup>3</sup><BR><BR> 1мм<sup>3</sup> = 0,001 см<sup>3</sup>,<BR>1 см<sup>3</sup> =  0,001 дм<sup>3</sup> , <BR>1 дм<sup>3</sup> = 0,001 м<sup>3</sup><BR><BR>	Чтобы из кубических метров получить кубические дециметры нужно количество кубических метров умножить на 1000.';
+		return equation;
+		
+	}
+		// дециметрыметры кубические в метры  кубические
+	function getEquation_8() {
+		var equation = {};
+		var a1 = randomInteger(1, 9),  //ввод первоначальных данных
+		    a2=0.1,
+			a3 = a1*a2,
+			a =Math.round((a3)*10)/10,
+			b = a*1000,
+			
+			x = a;
+			
+		equation.content = +b+ ' дм<sup>3</sup> = ';
+		equation.trueAnswer = x;
+		equation.metrica = 'м<sup>3</sup> '; //ввод единицы измерения в условие задачи
+		equation.help = '1 м<sup>3</sup> = 1000 дм<sup>3</sup>, <BR>1 дм = 1000 см<sup>3</sup>, <BR>1см = 1000 мм<sup>3</sup><BR><BR> 1мм<sup>3</sup> = 0,001 см<sup>3</sup>,<BR>1 см<sup>3</sup> =  0,001 дм<sup>3</sup> , <BR>1 дм<sup>3</sup> = 0,001 м<sup>3</sup><BR><BR>	Чтобы из кубических дециметров получить кубические метры нужно количество кубических дециметров разделить на 1000.';
+		return equation;
+		
+	}
+</script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Возведение в квадрат</title>
+<link href="../../style.css" rel="stylesheet">
+<link href="../../bootstrap/css/bootstrap.css" rel="stylesheet">
+<script src="../../jquery-3.3.1.min.js"></script>
+<script src="../../bootstrap/js/bootstrap.js"></script>
+</head>
+<body>
+<div class="container">
+<img src="../../top.jpg">
+
+<p  class="h6"><span>Тренажер возведения в квадрат от 20 до 30</span></p><BR>
+<div class="left">
+  <div id="zadanie"  class="h6">
+	<span id="x" class="variable"></span>
+	<span> <sup>2</sup> = </span>
+	<span id="y" class="variable"></span>
+	<input type="text" id="answer" />
+	<input type="submit" value="Проверить" onclick="check()" />
+</div> <BR>
+<div  class="h6">
+<span id="result"></span><br>
+<span >Количество ошибок:</span>
+<span id="z" class="variable"></span><BR>
+<span id="ostalosSoobshenie" >Количество оставшихся примеров:</span>
+<span id="d" class="variable" ></span><BR>
+
+
+<A HREF="../../index.html"> Главная</A><BR>
+</div>
+</div>
+<div class="right" >
+	Подсказка:<BR><BR>	
+	1) Степень показывает сколько раз число нужно умножить само на себя<BR>
+	Примеры: <BR>
+	4<sup>2</sup> =  4 х 4 = 16<BR>
+	5<sup>2</sup> =  5 х 5 = 25<BR>
+	4<sup>3</sup> =  4 х 4 х 4 = 64<BR>
+	2<sup>4</sup> =  2 х 2 х 2 х 2 = 16<BR><BR>
+	Читается так: <BR>
+	7<sup>2</sup> - семь во второй степени (или семь в квадрате - если показатель степени равен 2)<BR>
+	8<sup>3</sup> - восемь в третьей степени (или восемь в кубе - если показатель степени равен 3)<BR>
+	3<sup>4</sup> - три  в четвертой степени <BR>
+	
+</div>
+</div>
+<script>
+
+	
+	var xElem = document.getElementById("x");
+	var yElem = document.getElementById("y");
+	var zElem = document.getElementById("z");                 //счетчик ошибок
+        var dElem = document.getElementById("d");                //счетчик оставшихся заданий
+	var answerElem = document.getElementById("answer");     //ответ
+	answerElem.onkeypress = handle;                        //подпрограмма возможностью пользования клавиши enter
+	
+	// init global variables
+	var x = 20, //ввод первоначальных данных
+		d = 11,
+		z = 0,
+		counter = 0;
+	
+	initElems();                 //присвоение переменным значения для вывода на экран
+	
+	
+
+	function check() {
+		var answer = answerElem.value;
+		answer = parseInt(answer, 10);
+				
+		if (x*x==answer) {
+			document.getElementById("result").innerHTML = "Верно";
+            document.getElementById("answer").value = "";
+            d = d-1;
+			counter = counter + 1;
+            setValues();
+		} else {
+			document.getElementById("result").innerHTML = "Не верно";
+			document.getElementById("answer").value = "";
+            z = z+1; //увеличение счетчика ошибок
+		}
+        if (d == 0) {
+			document.getElementById("zadanie").style.display = "none";
+			document.getElementById("result").innerHTML = "Молодец! Тест пройден!";
+			document.getElementById("ostalosSoobshenie").innerHTML = "Количество решенных примеров: ";
+			d = counter;
+		}   
+		initElems();              //вызывается функция чтобы отобразить данные на экране
+	}
+	
+	function setValues() {        //функция для смены множителей 
+		x=x+1;
+		}
+	
+	function handle(event) {      //функция для возможности ввода клавишей enter совместно с кнопкой "проверить"
+		if (event.keyCode == 13) {
+			check();
+		}
+	}
+
+	function initElems() {          //функция отображения данных на экран
+		xElem.innerHTML = x;	// первый множитель
+		zElem.innerHTML = z;    // количество ошибок
+		dElem.innerHTML = d;    // счетчик
+      }
+	
+</script>
+</body>
+</html>
+

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="../../../style.css" rel="stylesheet">
+<link href="../../../bootstrap/css/bootstrap.css" rel="stylesheet">
+<script src="../../../jquery-3.3.1.min.js"></script>
+<script src="../../../bootstrap/js/bootstrap.js"></script>
+<title>Длина отрезка</title>
+</head>
+<body>
+<div class="wrapper">
+<div class="container">
+<img src="../../../top.jpg">
+
+<p  class="h6"><span>Длина отрезка</span></p><BR>
+
+<div class="row">
+	<div class="col-sm-6">
+	<div id="zadanie" >
+		<!-- <span>Если </span> -->
+		<span id="equation" class="variable"></span><BR>
+		<!-- <span>, тогда x = </span> -->
+		<input type="text" id="answer" size="5"/>
+		<span id="metrica"></span>
+	
+		<input type="submit" value="Проверить" onclick="check()" />
+	</div>
+	
+<BR>
+		<p  class="h6">
+			<span id="result"></span><br>
+			<span>Количество ошибок: </span>
+			<span id="z" class="variable"></span><BR>
+			<span id="reschenoSoobshenie">Решено примеров: </span>
+			<span id="counter" class="variable"></span><BR>
+			<span id="ostalosSoobshenie">Осталось примеров:</span> 
+			<span id="d" class="variable"></span>
+		</p>
+Следующее :<BR>
+<A HREF="section02.html">Нахождение длин отрезков с помощью уравнений</A><BR><BR>
+
+ <div class="h6">	<A HREF="../../../index.html"> Главная</A></div><BR>
+</div>
+
+
+<div class="col-sm-6">
+Аксиома  измерения  отрезков:<BR>
+<B>Если  на  отрезке  взять  точку,<BR>то она разобьет данный отрезок на два отрезка,<BR>сумма длин которых равна длине данного отрезка.</B><BR><BR>
+	Решение задачи:<BR>
+<B>Важно - </B>Внимательно прочитать задачу <BR>и по условиям задачи сделать чертёж.<BR><BR>
+<span id="help"></span>	
+</div>
+</div>
+</div>
+
+	<footer><div>&copy;  Владимир Спирин, 2019-2020, e-mail:  <a href='mailto:vspiri@mail.ru'>vspiri@mail.ru</a></div></footer>
+</div>
+
+<!-- <A HREF="" id="link">Главная</A><BR> -->
+<script>
+
+	var equationElem = document.getElementById('equation'),
+		answerElem = document.getElementById('answer'),
+		resultElem = document.getElementById('result'),
+		zadanieElem = document.getElementById('zadanie'),
+		ostalosSoobshenieElem = document.getElementById('ostalosSoobshenie'),
+		zElem = document.getElementById("z"),
+		dElem = document.getElementById("d"),
+		counterElem = document.getElementById("counter"),    //счетчик оставшихся заданий
+		helpElem = document.getElementById("help"),
+		metricaElem = document.getElementById("metrica"),
+		
+		// текущее уравнение
+		currentEquation,
+		
+		d = 12, // счетчик оставшихся примеров
+		z = 0, // счетчик ошибок
+		counter = 0; // счетчик решенных примеров
+	
+	answerElem.onkeypress = handle;
+	
+	generateEquation();
+	viewEquation();
+	viewInfo();
+	
+	function check() {
+		var answer = answerElem.value;
+		if (currentEquation.trueAnswer==answer) {         // как применить фунуцию 
+		//if (x==answer) {         // как применить фунуцию 
+			resultElem.innerHTML = "Верно";
+            d = d-1;
+			counter = counter + 1;
+            generateEquation();
+			viewEquation();
+		} else {
+			resultElem.innerHTML = "Не верно";
+            z = z + 1; //увеличение счетчика ошибок
+		}
+		
+		answerElem.value = "";
+		
+		if (d == 0) {
+			zadanieElem.style.display = "none";
+			resultElem.innerHTML = "Молодец! Тест пройден!";
+			ostalosSoobshenieElem.innerHTML = "Количество решенных примеров: ";
+			d = counter;
+		}
+		viewInfo();
+		
+	}
+	
+	// СГЕНЕНИРИРОВАТЬ УРАВНЕНИЕ
+	function generateEquation() {
+		if (counter < 3) {
+			currentEquation = getEquation_1();
+		} else if (counter < 6){
+			currentEquation = getEquation_2();
+		} else if (counter < 9){
+			currentEquation = getEquation_3();
+		} else {
+			currentEquation = getEquation_4();
+		}
+	}
+		
+	
+	function handle(event) {      //функция для возможности ввода клавишей enter совместно с кнопкой "проверить"
+		if (event.keyCode == 13) {
+			check();
+		}
+	}
+
+	function viewEquation() {
+		equationElem.innerHTML = currentEquation.content;	// вывод на экран уравнения
+		helpElem.innerHTML = currentEquation.help;
+		metricaElem.innerHTML = currentEquation.metrica;
+    
+    }
+	
+	function viewInfo() {
+		zElem.innerHTML = z;        // вывод на экран количества оставшихся примеров
+		dElem.innerHTML = d;		// вывод на экран 
+		counterElem.innerHTML = counter; //счетчик решенных примеров
+	}
+	
+	function randomInteger(min, max) {
+		var rand = min - 0.5 + Math.random() * (max - min + 1)
+		rand = Math.round(rand);
+		return rand;
+	}
+	
+	
+	// a+b=c!!!!!
+	function getEquation_1() {
+		var equation = {};
+		var a=randomInteger(4, 10),  
+		    b=randomInteger(1, 10), 
+		    c=a+b,
+			x = c;
+			
+		equation.content = 'На отрезке АB взята точка С.<BR>Чему равна длина отрезка АВ,<BR>если АС='+a+' см, ВС='+b+' см?';
+		equation.trueAnswer = x;
+		equation.help = 'Смотрим аксиому измерения отрезков.';
+		equation.metrica = 'см ';
+		return equation;
+		
+	}
+	
+	
+	// c-a=b!!!!!
+	function getEquation_2() {
+		var equation = {};
+		var a=randomInteger(4, 10),  
+		    b=randomInteger(1, 10), 
+		    c=a+b,
+			x = a;
+			
+		equation.content = 'На отрезке АB взята точка С.<BR>Чему равна длина отрезка АC,<BR>если АB='+c+' см, ВС='+b+' см?';
+		equation.trueAnswer = x;
+		equation.help = 'Смотрим аксиому измерения отрезков.';
+		equation.metrica = 'см ';
+		return equation;
+		
+	}
+	
+	// a=c/2!!!!!
+	function getEquation_3() {
+		var equation = {};
+		var a=randomInteger(2, 10),  
+			c=2*a,
+			x = a;
+			
+		equation.content = 'Точка С - середина отрезка АB.<BR>Чему равна длина отрезка АC,<BR>если АB='+c+' см ?';
+		equation.trueAnswer = x;
+		equation.help = 'Серединой  отрезка  называется  точка,<BR>которая  делит  данный отрезок  на  два  равных  отрезка.';
+		equation.metrica = 'см ';
+		return equation;
+		
+	}
+	
+	// c=2a!!!!
+	function getEquation_4() {
+		var equation = {};
+		var a=randomInteger(2, 10),  
+			c=2*a,
+			x = c;
+			
+		equation.content = 'Точка С - середина отрезка АB.<BR>Чему равна длина отрезка АB,<BR>если АC='+a+' см ?';
+		equation.trueAnswer = x;
+		equation.help = 'Серединой  отрезка  называется  точка,<BR>которая  делит  данный отрезок  на  два  равных  отрезка.';
+		equation.metrica = 'см ';
+		return equation;
+		
+	}
+	
+	
+	
+
+</script>
+
+
+
+</body>
+</html>

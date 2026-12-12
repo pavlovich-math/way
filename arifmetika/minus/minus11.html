@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="../../style.css" rel="stylesheet">
+<link href="../../bootstrap/css/bootstrap.css" rel="stylesheet">
+<script src="../../jquery-3.3.1.min.js"></script>
+<script src="../../bootstrap/js/bootstrap.js"></script>
+<title>Отрицательные числа</title>
+</head>
+<body>
+
+<div class="container">
+<img src="../../top.jpg">
+<p class="h5">Отрицательные числа</p><BR>
+
+<div class="left">
+	<div id="zadanie"   class="h6">
+		<span id="equation" class="variable"></span>
+		<input type="text" id="answer" size="6"/>
+		<input type="submit" value="Проверить" onclick="check()" />
+	</div>
+
+<p  class="h6">
+<span id="result"></span><br>
+<span>Количество ошибок: </span>
+<span id="z" class="variable"></span><BR>
+<span id="reschenoSoobshenie">Решено примеров: </span>
+<span id="counter" class="variable"></span><BR>
+<span id="ostalosSoobshenie">Осталось примеров:</span> <span id="d" class="variable"></span>
+</p>
+<BR><BR>
+Следующее :<BR>
+<A HREF="minus12.html">Сложение и вычитание отрицательных чисел</A><BR><BR>
+<div class="h5">	<A HREF="../../index.html"> Главная</A></div><BR>
+</div>
+
+<div class="right">
+<!-- 	<p  class="h5"> -->
+	Подсказка:<BR>
+	Противоположные числа - это числа, одинаковые по модулю, но разные по знаку.<BR>
+	Число, противоположное +5 будет -5.<BR>
+	Число, противоположное -6 будет +6 ( или просто 6 ).<BR>
+	Если число а=5, то -а=-5.<BR>
+	Если а=-7, то -а=-(-7)=+7 (или просто 7).<BR>
+	Например -(+3)=-3; -(-2)=2; -(-(-5))=-5; -(-(-(8)))=8.<BR>
+	Правило - если перед цифрой стоит четное (0;2;4:6;8;10 и т.д) количество знаков (-), то число положительное, <BR>
+	если перед цифрой стоит нечетное (1;3;5;7;9;11 и т.д)количество знаков (-), то число отрицательное.<BR>
+	
+<!-- </p> -->
+</div>
+</div>
+
+
+<!-- <A HREF="" id="link">Главная</A><BR> -->
+<script>
+
+	var equationElem = document.getElementById('equation'),
+		answerElem = document.getElementById('answer'),
+		resultElem = document.getElementById('result'),
+		zadanieElem = document.getElementById('zadanie'),
+		ostalosSoobshenieElem = document.getElementById('ostalosSoobshenie'),
+		zElem = document.getElementById("z"),
+		dElem = document.getElementById("d"),
+		counterElem = document.getElementById("counter"),    //счетчик оставшихся заданий
+	
+		// текущее уравнение
+		currentEquation,
+		
+		d = 30, // счетчик оставшихся примеров
+		z = 0, // счетчик ошибок
+		counter = 0; // счетчик решенных примеров
+	
+	answerElem.onkeypress = handle;
+	
+	generateEquation();
+	viewEquation();
+	viewInfo();
+	
+	function check() {
+		var answer = answerElem.value;
+		if (currentEquation.trueAnswer==answer) {         // как применить фунуцию 
+		//if (x==answer) {         // как применить фунуцию 
+			resultElem.innerHTML = "Верно";
+            d = d-1;
+			counter = counter + 1;
+            generateEquation();
+			viewEquation();
+		} else {
+			resultElem.innerHTML = "Не верно";
+            z = z + 1; //увеличение счетчика ошибок
+		}
+		
+		answerElem.value = "";
+		
+		if (d == 0) {
+			zadanieElem.style.display = "none";
+			document.getElementById("result").innerHTML = "Молодец! Тест пройден!";
+			document.getElementById("ostalosSoobshenie").style.display = "none";
+			document.getElementById("d").style.display = "none";
+			
+		}
+		viewInfo();
+		
+	}
+	
+	// СГЕНЕНИРИРОВАТЬ УРАВНЕНИЕ
+	function generateEquation() {
+		if (counter < 3) {
+			currentEquation = getEquation_1();
+		} else if (counter < 6){
+			currentEquation = getEquation_2();
+		} else if (counter < 9){
+			currentEquation = getEquation_3();
+		} else if (counter < 12){
+			currentEquation = getEquation_4();
+		} else if (counter < 15){
+			currentEquation = getEquation_5();
+		} else if (counter < 18){
+			currentEquation = getEquation_6();
+	    } else if (counter <21){
+            currentEquation = getEquation_7();
+		} else if (counter <24){
+            currentEquation = getEquation_8();
+		} else if (counter <27){
+            currentEquation = getEquation_9();
+		} else {
+			currentEquation = getEquation_10();
+		}
+	}
+		
+	
+	function handle(event) {      //функция для возможности ввода клавишей enter совместно с кнопкой "проверить"
+		if (event.keyCode == 13) {
+			check();
+		}
+	}
+
+	function viewEquation() {
+		equationElem.innerHTML = currentEquation.content;	// вывод на экран уравнения
+    }
+	
+	function viewInfo() {
+		zElem.innerHTML = z;        // вывод на экран количества оставшихся примеров
+		dElem.innerHTML = d;		// вывод на экран 
+	    counterElem.innerHTML = counter; //счетчик решенных примеров
+	}
+	
+	function randomInteger(min, max) {
+		var rand = min - 0.5 + Math.random() * (max - min + 1)
+		rand = Math.round(rand);
+		return rand;
+	}
+	
+	
+	// RENAME Ввод числа противоположного положительному числу 
+	function getEquation_1() {
+		var equation = {};
+		var a = randomInteger(1, 20),  //ввод первоначальных данных
+		    //b = 10,
+			x = -a;
+			
+		equation.content = 'Число, противоположное числу + ' + a +'<BR> будет ' ;
+		equation.trueAnswer = x;
+		return equation;
+		
+	}
+	// RENAME Ввод числа противоположного положительному числу без знака
+	function getEquation_2() {
+		var equation = {};
+		var a = randomInteger(1, 20),  //ввод первоначальных данных
+		    //b = 10,
+			x = -a;
+			
+		equation.content = 'Число, противоположное числу ' + a +'<BR>  будет ' ;
+		equation.trueAnswer = x;
+		return equation;
+		
+	}
+	// RENAME Ввод числа противоположного отрицательному числу 
+	function getEquation_3() {
+		var equation = {};
+		var a = randomInteger(1, 20),  //ввод первоначальных данных
+		   b = -a,
+			x=-b;
+			
+		equation.content = 'Число, противоположное числу (' + b +')<BR>  будет ' ;
+		equation.trueAnswer = x;
+		return equation;
+		
+	}
+	// RENAME +(-a)=-a
+	function getEquation_4() {
+		var equation = {};
+		var a = randomInteger(1, 50),  //ввод первоначальных данных
+		    //b = 10;
+			x = -a;
+			
+		equation.content = ' +(- ' + a +') = ' ;
+		equation.trueAnswer = x;
+		return equation;
+    }
+		// RENAME -(-a)=a
+	function getEquation_5() {
+		var equation = {};
+		var a = randomInteger(1, 50),  //ввод первоначальных данных
+		    //b = 100,
+			x = a;
+			
+		equation.content = ' -(- ' + a +') = ' ;
+		equation.trueAnswer = x;
+		return equation;
+		
+	}
+		
+	// RENAME -(-(-a))=-a
+	function getEquation_6() {
+		var equation = {};
+		var a = randomInteger(1, 50),  //ввод первоначальных данных
+		    //b = 10;
+			x = -a;
+			
+		equation.content = ' -(-(- ' + a +')) = ' ;
+		equation.trueAnswer = x;
+		return equation;
+    }
+		// RENAME -(+(-a))=a
+	function getEquation_7() {
+		var equation = {};
+		var a = randomInteger(1, 50),  //ввод первоначальных данных
+		    //b = 10;
+			x = a;
+			
+		equation.content = '-(+(- ' + a +')) = ' ;
+		equation.trueAnswer = x;
+		return equation;
+	}	
+
+		// RENAME -(-(+a))=a
+	function getEquation_8() {
+		var equation = {};
+		var a = randomInteger(1, 50),  //ввод первоначальных данных
+		    //b = 10;
+			x = a;
+			
+		equation.content = '-(-(+ ' + a +')) = ' ;
+		equation.trueAnswer = x;
+		return equation;
+	}	
+		// RENAME -(+(+a))=a
+	function getEquation_9() {
+		var equation = {};
+		var a = randomInteger(1, 50),  //ввод первоначальных данных
+		    //b = 10;
+			x = -a;
+			
+		equation.content = '-(+(+ ' + a +')) = ' ;
+		equation.trueAnswer = x;
+		return equation;
+	}	
+		// RENAME -(-(-(-a)))=a
+	function getEquation_10() {
+		var equation = {};
+		var a = randomInteger(1, 50),  //ввод первоначальных данных
+		    //b = 10;
+			x = a;
+			
+		equation.content = '-(-(-(- ' + a +'))) = ' ;
+		equation.trueAnswer = x;
+		return equation;
+	}			// RENAME a-b=x
+/*	function getEquation_8() {
+		var equation = {};
+		var a = randomInteger(6, 10),  //ввод первоначальных данных
+		    b = randomInteger(1, 5),
+			x = a-b;
+			
+		equation.content =  a + ' - ' + b + ' = ';
+		equation.trueAnswer = x;
+		return equation;
+	}	
+		// RENAME b-a=x
+	function getEquation_7() {
+		var equation = {};
+		var a = randomInteger(6, 10),  //ввод первоначальных данных
+		    b = randomInteger(1, 5),
+			x = b-a;
+			
+		equation.content =   b + ' - ' + a + ' = ';
+		equation.trueAnswer = x;
+		return equation;
+	}	*/
+
+	
+	
+
+</script>
+<footer id="footer"><div>&copy;  Владимир Спирин, 2019-2020, e-mail:  <a href='mailto:vspiri@mail.ru'>vspiri@mail.ru</></div></footer>
+</body>
+</html>

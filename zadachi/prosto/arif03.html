@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="../../style.css" rel="stylesheet">
+<link href="../../bootstrap/css/bootstrap.css" rel="stylesheet">
+<script src="../../jquery-3.3.1.min.js"></script>
+<script src="../../bootstrap/js/bootstrap.js"></script>
+<title>Задачи на больше - меньше в 1 действие (сложение, умножение, вычитание, деление)</title>
+</head>
+<body>
+
+<div class="container">
+<img src="../../top.jpg">
+
+<p class="h6"><span>Задачи на больше - меньше в 1 действие (сложение, умножение, вычитание, деление)</span></p><BR>
+
+<div class="left">
+	<div id="zadanie" class="h6">
+		<!-- <span>Если </span> -->
+		<span id="equation" class="variable"></span><BR>
+		<!-- <span>, тогда x = </span> -->
+		<input type="text" id="answer" />
+		<input type="submit" value="Проверить" onclick="check()" />
+	</div>
+<BR>
+		<p  class="h6">
+			<span id="result"></span><br>
+			<span>Количество ошибок: </span>
+			<span id="z" class="variable"></span><BR>
+			<span id="reschenoSoobshenie">Решено примеров: </span>
+			<span id="counter" class="variable"></span><BR>
+			<span id="ostalosSoobshenie">Осталось примеров:</span> 
+			<span id="d" class="variable"></span>
+		</p>
+Следующее :<BR>
+ <A HREF="arif04.html">Задачи на больше - меньше в 2 действия (сложение, умножение, вычитание, деление)</A><BR><BR>
+
+ <div class="h6">	<A HREF="../../index.html"> Главная</A></div><BR>
+</div>
+
+<!-- <div class="right">
+	Подсказка:<BR><BR>
+	Если 2x-3=9 тогда <BR>1) 2x=9+3=12<BR> 2) x=12:2=6<BR><BR><BR>
+	Если 35:(x-3)=7 тогда <BR>1) x-3=35:7=5<BR> 2) x=5+3=9<BR><BR><BR>
+  </div> -->
+</div>
+
+
+
+<!-- <A HREF="" id="link">Главная</A><BR> -->
+<script>
+
+	var equationElem = document.getElementById('equation'),
+		answerElem = document.getElementById('answer'),
+		resultElem = document.getElementById('result'),
+		zadanieElem = document.getElementById('zadanie'),
+		ostalosSoobshenieElem = document.getElementById('ostalosSoobshenie'),
+		zElem = document.getElementById("z"),
+		dElem = document.getElementById("d"),
+		counterElem = document.getElementById("counter"),    //счетчик оставшихся заданий
+		
+		// текущее уравнение
+		currentEquation,
+		
+		d = 20, // счетчик оставшихся примеров
+		z = 0, // счетчик ошибок
+		counter = 0; // счетчик решенных примеров
+	
+	answerElem.onkeypress = handle;
+	
+	generateEquation();
+	viewEquation();
+	viewInfo();
+	
+	function check() {
+		var answer = answerElem.value;
+		if (currentEquation.trueAnswer==answer) {         // как применить фунуцию 
+		//if (x==answer) {         // как применить фунуцию 
+			resultElem.innerHTML = "Верно";
+            d = d-1;
+			counter = counter + 1;
+            generateEquation();
+			viewEquation();
+		} else {
+			resultElem.innerHTML = "Не верно";
+            z = z + 1; //увеличение счетчика ошибок
+		}
+		
+		answerElem.value = "";
+		
+		if (d == 0) {
+			zadanieElem.style.display = "none";
+			resultElem.innerHTML = "Молодец! Тест пройден!";
+			ostalosSoobshenieElem.innerHTML = "Количество решенных примеров: ";
+			d = counter;
+		}
+		viewInfo();
+		
+	}
+	
+	// СГЕНЕНИРИРОВАТЬ УРАВНЕНИЕ
+	function generateEquation() {
+		if (d > 19) {
+			currentEquation = getEquation_1();
+		} else if (d > 18){
+			currentEquation = getEquation_2();
+		} else if (d > 17){
+			currentEquation = getEquation_3();
+		} else if (d > 16){
+			currentEquation = getEquation_4();
+		} else if (d > 15){
+			currentEquation = getEquation_5();
+		} else if (d > 14){
+			currentEquation = getEquation_6();
+		} else if (d > 13){
+			currentEquation = getEquation_7();
+		} else if (d > 12){
+			currentEquation = getEquation_8();
+		} else if (d > 11){
+			currentEquation = getEquation_9();
+		} else if (d > 10){
+			currentEquation = getEquation_10();
+		} else if (d > 9){
+			currentEquation = getEquation_11();
+		} else if (d > 8){
+			currentEquation = getEquation_12();
+		} else if (d > 7){
+			currentEquation = getEquation_13();
+		} else if (d > 6){
+			currentEquation = getEquation_14();
+		} else if (d > 5){
+			currentEquation = getEquation_15();
+		} else if (d > 4){
+			currentEquation = getEquation_16();
+		} else if (d > 3){
+			currentEquation = getEquation_17();
+		} else if (d > 2){
+			currentEquation = getEquation_18();
+		} else if (d > 1){
+			currentEquation = getEquation_19();
+		} else {
+			currentEquation = getEquation_20();
+		}
+	}
+		
+	
+	function handle(event) {      //функция для возможности ввода клавишей enter совместно с кнопкой "проверить"
+		if (event.keyCode == 13) {
+			check();
+		}
+	}
+
+	function viewEquation() {
+		equationElem.innerHTML = currentEquation.content;	// вывод на экран уравнения
+    }
+	
+	function viewInfo() {
+		zElem.innerHTML = z;        // вывод на экран количества оставшихся примеров
+		dElem.innerHTML = d;		// вывод на экран 
+		counterElem.innerHTML = counter; //счетчик решенных примеров
+	}
+	
+	function randomInteger(min, max) {
+		var rand = min - 0.5 + Math.random() * (max - min + 1)
+		rand = Math.round(rand);
+		return rand;
+	}
+	
+	
+	// У Ани a   мячиков. У Светы  на b мячика больше. Сколько мячиков у Светы?!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_1() {
+		var equation = {};
+		var a = randomInteger(5, 9),  //ввод первоначальных данных
+		    b = randomInteger(2, 4),
+			x = a + b;
+			
+		equation.content = 'У Ани ' + a + ' мячиков. <BR>У Светы на ' + b + ' мячика больше. <BR>Сколько мячиков у Светы? ';
+		equation.trueAnswer = x;
+		return equation;
+		
+	}
+	// У Ани a   мячиков. У Светы  в b раза больше. Сколько мячиков у Светы?!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_2() {
+		var equation = {};
+		var a = randomInteger(5, 9),  //ввод первоначальных данных
+		    b = randomInteger(2, 4),
+			x = a * b;
+			
+		equation.content = 'У Ани ' + a + ' мячиков. <BR>У Светы в ' + b + ' раза больше. <BR>Сколько мячиков у Светы? ';
+		equation.trueAnswer = x;
+		return equation;
+		
+	}
+	// Костя прошёл  a  километров, а Ваня на   b километра больше. Сколько километров прошёл Ваня?!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_3() {
+		var equation = {};
+		var a = randomInteger(5, 9),  //ввод первоначальных данных
+		    b = randomInteger(2, 4),
+			x = a + b;
+			
+		equation.content = 'Костя прошёл   ' + a + ' километров, <BR>а Ваня на  ' + b + ' километра больше. <BR>Сколько километров прошёл Ваня? ';
+		equation.trueAnswer = x;
+		return equation;
+	}
+	// Костя прошёл  a  километров, а Ваня в b раза  больше. Сколько километров прошёл Ваня?!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_4() {
+		var equation = {};
+		var a = randomInteger(5, 9),  //ввод первоначальных данных
+		    b = randomInteger(2, 4),
+			x = a * b;
+			
+		equation.content = 'Костя прошёл   ' + a + ' километров, <BR>а Ваня в  ' + b + ' раза больше. <BR>Сколько километров прошёл Ваня? ';
+		equation.trueAnswer = x;
+		return equation;
+	}
+	// Ширина дома  a  метров, а длина на   b метра больше. Сколько метров длина дома?!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_5() {
+		var equation = {};
+		var a = randomInteger(5, 9),  //ввод первоначальных данных
+		    b = randomInteger(2, 4),
+			x = a + b;
+			
+		equation.content = 'Ширина дома   ' + a + 'метров, <BR>а длина на   ' + b + ' метра больше. <BR>Сколько метров длина дома? ';
+		equation.trueAnswer = x;
+		return equation;
+	}
+	// Ширина дома  a  метров, а длина в b раза  больше. Сколько метров длина дома?!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_6() {
+		var equation = {};
+		var a = randomInteger(5, 9),  //ввод первоначальных данных
+		    b = randomInteger(2, 4),
+			x = a * b;
+			
+		equation.content = 'Ширина дома   ' + a + ' метров, <BR>а длина в   ' + b + ' раза больше. <BR>Сколько метров длина дома? ';
+		equation.trueAnswer = x;
+		return equation;
+	}	
+	// Кисточка для рисования стоит а рублей. Карандаш стоит на в рубля меньше. Сколько стоит карандаш?  !!!!!!!!!
+	function getEquation_7() {
+		var equation = {};
+		var a = randomInteger(5, 10),
+		    b = randomInteger(2, 4),
+			x = a - b;
+		equation.content = 'Кисточка для рисования стоит ' + a + ' рублей. <BR>Карандаш стоит на ' + b + ' рубля меньше. <BR>Сколько стоит карандаш?  ';
+		equation.trueAnswer = x;
+		return equation;
+	}
+	// Кисточка для рисования стоит а рублей. Карандаш стоит в b раза  меньше. Сколько стоит карандаш?  !!!!!!!!!
+	function getEquation_8() {
+		var equation = {};
+		var x = randomInteger(3, 10),
+		    b = 2,
+			a = x * b;
+		equation.content = 'Кисточка для рисования стоит ' + a + ' рублей. <BR>Карандаш стоит в ' + b + ' раза меньше. <BR>Сколько рублей стоит карандаш?  ';
+		equation.trueAnswer = x;
+		return equation;
+	}
+	// Наташа прочитала а книг. Саша прочитала на в книги меньше. Сколько книг прочитала Саша?  !!!!!!!!!
+	function getEquation_9() {
+		var equation = {};
+		var a = randomInteger(5, 10),
+		    b = randomInteger(2, 4),
+			x = a - b;
+		equation.content = 'Наташа прочитала  ' + a + '  книг. <BR>Саша прочитала на  ' + b + ' книги меньше. <BR>Сколько книг прочитала Саша?  ';
+		equation.trueAnswer = x;
+		return equation;
+	}
+	// Наташа прочитала а книг. Саша прочитала в b раза  меньше. Сколько книг прочитала Саша?  !!!!!!!!!
+	function getEquation_10() {
+		var equation = {};
+		var x = randomInteger(2, 6),
+		    b = 3,
+			a = x * b;
+		equation.content = 'Наташа прочитала  ' + a + '  книг. <BR>Саша прочитала в  ' + b + ' раза меньше. <BR>Сколько книг прочитала Саша?  ';
+		equation.trueAnswer = x;
+		return equation;
+	}
+	// Коля подтянулся на турнике а раз, а Миша на в раза меньше. Сколько  раз подтянулся Миша?  !!!!!!!!!
+	function getEquation_11() {
+		var equation = {};
+		var a = randomInteger(5, 10),
+		    b = randomInteger(2, 4),
+			x = a - b;
+		equation.content = 'Коля подтянулся на турнике  ' + a + ' раз, <BR>а Миша на  ' + b + ' раза меньше. <BR>Сколько  раз подтянулся Миша? ';
+		equation.trueAnswer = x;
+		return equation;
+	}
+	// Коля подтянулся на турнике а раз, а Миша в b раз меньше. Сколько  раз подтянулся Миша?  !!!!!!!!!
+	function getEquation_12() {
+		var equation = {};
+		var x = randomInteger(3, 10),
+		    b = 2,
+			a = x * b;
+		equation.content = 'Коля подтянулся на турнике  ' + a + ' раз, <BR>а Миша в  ' + b + ' раза меньше. <BR>Сколько  раз подтянулся Миша? ';
+		equation.trueAnswer = x;
+		return equation;
+	}
+	
+	//Высота сосны на a метра  больше, чем березы. Сколько метров высота березы, если высота  сосны b метров?!!!!!!!
+	function getEquation_13() {
+		var equation = {};
+		var a = randomInteger(2, 4),
+		    x = randomInteger(3, 6),  //ввод первоначыльных данных
+			b = a+x;
+		equation.content = 'Высота сосны на ' + a + ' метра  больше, чем березы. <BR>Сколько метров высота березы, <BR>если высота  сосны ' + b + '  метров?  ';
+		equation.trueAnswer = x;
+		return equation;
+	}
+	//Высота сосны в а раза  больше, чем березы. Сколько метров высота березы, если высота  сосны b метров?!!!!!!!
+	function getEquation_14() {
+		var equation = {};
+		var a = 2,
+		    x = randomInteger(3, 10),  //ввод первоначыльных данных
+			b = a * x;
+		equation.content = 'Высота сосны в ' + a + ' раза  больше, чем березы. <BR>Сколько метров высота березы, <BR>если высота  сосны ' + b + '  метров?  ';
+		equation.trueAnswer = x;
+		return equation;
+	}
+		// Николай сделал на a игрушки  больше, чем Пётр. Сколько игрушек сделал Петр, если  Николай сделал b игрушек!!!!!!!
+	function getEquation_15() {
+		var equation = {};
+		var a = randomInteger(2, 4),
+		    x = randomInteger(3, 6),  //ввод первоначыльных данных
+			b = a+x;
+		equation.content = 'Николай сделал на ' + a + ' игрушки  больше, чем Пётр. <BR>Сколько игрушек сделал Петр, <BR>если  Николай сделал ' + b + ' игрушек?  ';
+		equation.trueAnswer = x;
+		return equation;
+	}
+	// Николай сделал в а раза  больше, чем Пётр. Сколько игрушек сделал Петр, если  Николай сделал b игрушек!!!!!!!
+	function getEquation_16() {
+		var equation = {};
+		var a = 3,
+		    x = randomInteger(2, 6),  //ввод первоначыльных данных
+			b = a * x;
+		equation.content = 'Николай сделал в ' + a + ' раза игрушек  больше, чем Пётр. <BR>Сколько игрушек сделал Пётр, <BR>если  Николай сделал ' + b + ' игрушек?  ';
+		equation.trueAnswer = x;
+		return equation;
+	}
+
+	
+    // В саду яблонь было на a меньше, чем груш. Сколько было груш, если было b яблони?!!!!!!!
+	function getEquation_17() {
+		var equation = {};
+		var a = randomInteger(2, 6),//ввод первоначальных данных
+		   	b = randomInteger(2, 4),
+			x = a + b;
+		equation.content = 'Яблонь в саду было на  ' + a + ' меньше, чем груш. <BR>Сколько было груш, <BR>если было ' + b + ' яблони?  ';
+		equation.trueAnswer = x;
+		return equation;
+		
+	}
+	// В саду яблонь было в a раза меньше, чем груш. Сколько было груш, если было b яблонь?!!!!!!!
+	function getEquation_18() {
+		var equation = {};
+		var a = randomInteger(2, 4),//ввод первоначальных данных
+		   	b = randomInteger(5, 10),
+			x = a * b;
+		equation.content = 'Яблонь в саду  в  ' + a + ' раза меньше, чем груш. <BR>Сколько груш в саду, <BR>если было ' + b + ' яблонь?  ';
+		equation.trueAnswer = x;
+		return equation;
+		
+	}
+	
+	// Оля решила на a задач меньше, чем Витя. Сколько задач решил Витя, если Оля решила b задач?!!!!!!!
+	function getEquation_19() {
+		var equation = {};
+		var a = randomInteger(5, 10),//ввод первоначальных данных
+		   	b = randomInteger(2, 4),
+			x = a + b;
+		equation.content = 'Оля решила на  ' + a + ' задач меньше, чем Витя. <BR>Сколько задач решил Витя, <BR>если Оля решила ' + b + ' задачи?  ';
+		equation.trueAnswer = x;
+		return equation;
+		
+	}
+// Оля решила задач в a раза меньше, чем Витя. Сколько задач решил Витя, если Оля решила b задач?!!!!!!!
+	function getEquation_20() {
+		var equation = {};
+		var a = randomInteger(2, 4),//ввод первоначальных данных
+		   	b = randomInteger(5, 10),
+			x = a * b;
+		equation.content = 'Оля решила задач в  ' + a + ' раза меньше, чем Витя. <BR>Сколько задач решил Витя, <BR>если Оля решила ' + b + ' задач?  ';
+		equation.trueAnswer = x;
+		return equation;
+		
+	}
+
+</script>
+
+<footer id="footer"><div>&copy;  Владимир Спирин, 2019-2020, e-mail:  <a href='mailto:vspiri@mail.ru'>vspiri@mail.ru</></div></footer>
+
+
+</body>
+</html>

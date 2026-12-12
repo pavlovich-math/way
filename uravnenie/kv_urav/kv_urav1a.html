@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="../../style.css" rel="stylesheet">
+<link href="../../bootstrap/css/bootstrap.css" rel="stylesheet">
+<script src="../../jquery-3.3.1.min.js"></script>
+<script src="../../bootstrap/js/bootstrap.js"></script>
+<title>Решение неполных квадратных уравнений ax<sup>2</sup>+bx=0</title>
+</head>
+<body>
+
+<div class="container">
+<img src="../../top.jpg">
+<p class="h6">Решение неполных квадратных уравнений ax<sup>2</sup>+bx</p>
+
+<div class="left"><BR>
+	<div id="zadanie" class="h6" >
+	<span id="equation" class="variable"></span><BR>
+    <span>x1 = </span>
+	<input type="text" id="answer1"  size="4"/><BR>
+	<span>x2 = </span>
+	<input type="text" id="answer2"  size="4"/><BR>
+	<input type="submit" value="Проверить" onclick="check()" />
+	</div>
+
+<p  class="h6">
+<span id="result"></span><br>
+<span>Количество ошибок: </span>
+<span id="z" class="variable"></span><BR>
+<span id="reschenoSoobshenie">Решено примеров: </span>
+<span id="counter" class="variable"></span><BR>
+<span id="ostalosSoobshenie">Осталось примеров:</span> <span id="d" class="variable"></span>
+</p>
+<BR><BR>
+Следующее :<BR>
+<A HREF="kv_urav2.html">Решение   квадратых уравнений <BR>с помощью дискриминанта</A><BR><BR>
+<div class="h6">	<A HREF="../../index.html"> Главная</A></div><BR>
+</div>
+
+<div class="right">
+
+
+Правило :<BR> a*b=0 если a=0 или b=0<BR><BR>
+Решение задачи:<BR><BR>
+<span id="help"></span>	
+
+</div>
+</div>
+
+
+
+<script>
+    	var equationElem = document.getElementById('equation'),
+		answer1Elem = document.getElementById('answer1'),
+		answer2Elem = document.getElementById('answer2'),
+		resultElem = document.getElementById('result'),
+		zadanieElem = document.getElementById('zadanie'),
+		ostalosSoobshenieElem = document.getElementById('ostalosSoobshenie'),
+		zElem = document.getElementById("z"),
+		dElem = document.getElementById("d"),
+		counterElem = document.getElementById("counter"),    //счетчик оставшихся заданий
+		helpElem = document.getElementById("help"),
+	
+		// текущее уравнение
+		currentEquation,
+		
+		d = 16, // счетчик оставшихся примеров
+		z = 0, // счетчик ошибок
+		counter = 0; // счетчик решенных примеров
+	
+	answer1Elem.onkeypress = handle;    						//подпрограмма возможностью пользования клавиши enter
+	answer2Elem.onkeypress = handle; 
+	
+	generateEquation();
+	viewEquation();
+	viewInfo();
+	
+	function check() {
+	    var answer1 = answer1Elem.value;  //почему нельзя сразу присвоить document.getElementById("answer1") наверное потому что у нас строка, а нужна цифра
+		answer1 = parseInt(answer1, 10);
+		var answer2 = answer2Elem.value; 
+		answer2 = parseInt(answer2, 10);
+				
+		if (((currentEquation.trueAnswer1==answer1)&&(currentEquation.trueAnswer2==answer2))||
+		((currentEquation.trueAnswer1==answer2)&&(currentEquation.trueAnswer2==answer1))||
+		((currentEquation.trueAnswer1==answer1)&&(currentEquation.trueAnswer1==currentEquation.trueAnswer2))|| 
+		((currentEquation.trueAnswer1==answer2)&&(currentEquation.trueAnswer1==currentEquation.trueAnswer2))) {         // как применить фунуцию 
+			document.getElementById("result").innerHTML = "Верно";
+            //document.getElementById("answer1").value = "";
+			//document.getElementById("answer2").value = "";
+		
+			d = d-1;
+			counter = counter + 1;
+
+		    generateEquation();
+			viewEquation();
+		} else {
+			resultElem.innerHTML = "Не верно";
+            z = z + 1; //увеличение счетчика ошибок
+		}
+		
+		answer1Elem.value = "";
+		answer2Elem.value = "";
+		
+		if (d == 0) {
+			zadanieElem.style.display = "none";
+			document.getElementById("result").innerHTML = "Молодец! Тест пройден!";
+			document.getElementById("ostalosSoobshenie").style.display = "none";
+			document.getElementById("d").style.display = "none";
+			
+		}
+		viewInfo();
+		
+	}
+	
+	// СГЕНЕНИРИРОВАТЬ УРАВНЕНИЕ
+	function generateEquation() {
+		if (counter < 2) {
+			currentEquation = getEquation_1();
+		} else if (counter < 4){
+			currentEquation = getEquation_2();
+		} else if (counter < 6){
+			currentEquation = getEquation_3();
+		} else if (counter < 8){
+			currentEquation = getEquation_4();
+		} else if (counter < 10){
+			currentEquation = getEquation_5();
+		} else if (counter < 12){
+			currentEquation = getEquation_6();
+		} else if (counter < 14){
+			currentEquation = getEquation_7();
+		} else {
+			currentEquation = getEquation_8();
+		}
+	}
+		
+	
+	function handle(event) {      //функция для возможности ввода клавишей enter совместно с кнопкой "проверить"
+		if (event.keyCode == 13) {
+			check();
+		}
+	}
+
+	function viewEquation() {
+		equationElem.innerHTML = currentEquation.content;	// вывод на экран уравнения
+		helpElem.innerHTML = currentEquation.help;
+    }
+	
+	function viewInfo() {
+		zElem.innerHTML = z;        // вывод на экран количества оставшихся примеров
+		dElem.innerHTML = d;		// вывод на экран 
+	    counterElem.innerHTML = counter; //счетчик решенных примеров
+	}
+	
+	function randomInteger(min, max) {
+		var rand = min - 0.5 + Math.random() * (max - min + 1)
+		rand = Math.round(rand);
+		return rand;
+	}
+	
+	function getEquation_1() {  // (x-a)(x-b)=0		
+		var equation = {},
+			x1 = randomInteger(6, 9),  //ввод первоначальных данных
+		    x2 = randomInteger(1, 5), 
+			a = x1,
+			b = x2;
+			
+		equation.content = 'В  уравнение<BR> (x -  '+a+')(x - '+b+') = 0<BR>вычислите корни <BR>' ;
+		equation.trueAnswer1 = x1;
+		equation.trueAnswer2 = x2;
+		equation.help = 'Найти корни уровнения - <BR>это значит найти такие значения переменной, <BR>при котором получается верное равенство'+
+		'<BR>Например:<BR> (х - 5)(х + 3) = 0<BR> Тогда или (х - 5) = 0 (в этом случае  х = 5) или <BR>(х + 3) = 0  (в этом случае  х = -3)';		
+		return equation;
+	}
+	
+	function getEquation_2() {  // (x-a)(x+b)=0
+		var equation = {};
+		var x1 = randomInteger(1, 9),  //ввод первоначальных данных
+		    x2 = -randomInteger(1, 9),  
+			a = x1,
+			b = -x2;
+					
+		equation.content = 'В  уравнение<BR> (x -  ' +a+ ')(x + ' +b+ ') = 0<BR>вычислите корни <BR>' ;
+		equation.trueAnswer1 = x1;
+		equation.trueAnswer2 = x2;
+		return equation;
+	}
+
+	function getEquation_3() {  // (x+a)(x-b)=0
+		var equation = {};
+		var x1 = -randomInteger(1, 9),  //ввод первоначальных данных
+		    x2 = randomInteger(1, 9), 
+			a = -x1,
+			b = x2;
+					
+		equation.content = 'В  уравнение<BR> (x +  ' +a+ ')(x - ' +b+ ') = 0<BR>вычислите корни <BR>' ;
+		equation.trueAnswer1 = x1;
+		equation.trueAnswer2 = x2;
+		return equation;
+	}
+	
+	
+	function getEquation_4() {  // (x+a)(x+b)=0
+		var equation = {};
+		var x1 = -randomInteger(1, 9),  //ввод первоначальных данных
+		    x2 = -randomInteger(1, 9),  
+			a = -x1,
+			b = -x2;
+					
+		equation.content = 'В  уравнение<BR> (x +  ' +a+ ')(x + ' +b+ ') = 0<BR>вычислите корни <BR>' ;
+		equation.trueAnswer1 = x1;
+		equation.trueAnswer2 = x2;
+		return equation;
+	}
+	
+	function getEquation_5() {  // 
+		var equation = {};
+		var x1 = 0,  //ввод первоначальных данных
+		    x2 = randomInteger(2, 9),  
+			a = x2;
+					
+		equation.content = 'В  неполном квадратном уравнение<BR> x<sup>2</sup> -  ' +a+ 'x = 0<BR>вычислите корни <BR>' ;
+		equation.trueAnswer1 = x1;
+		equation.trueAnswer2 = x2;
+		equation.help = 'Например:<BR>  x<sup>2</sup> -  5x = 0<BR>Выносим общий множитель<BR> за скобки и получаем<BR>x(x-5) = 0<BR> х1=0; х2=5';
+		return equation;
+	}
+	
+	function getEquation_6() {  // 
+		var equation = {};
+		var x1 = 0,  //ввод первоначальных данных
+		    x2 = 1;
+					
+		equation.content = 'В  неполном квадратном уравнение<BR> x<sup>2</sup> -  x = 0<BR>вычислите корни <BR>' ;
+		equation.trueAnswer1 = x1;
+		equation.trueAnswer2 = x2;
+		return equation;
+	}
+	
+    function getEquation_7() {  // 
+		var equation = {};
+		var x1 = 0,  //ввод первоначальных данных
+		    x2 = randomInteger(2, 9),  
+			a = x2;
+					
+		equation.content = 'В  неполном квадратном уравнение<BR>-x<sup>2</sup> +  ' +a+ 'x = 0<BR>вычислите корни <BR>' ;
+		equation.trueAnswer1 = x1;
+		equation.trueAnswer2 = x2;
+		return equation;
+	}
+	function getEquation_8() {  // 
+		var equation = {};
+		var x1 = 0,  //ввод первоначальных данных
+		    x2 = randomInteger(2, 9),  
+			b = randomInteger(2, 5), 
+			a = x2;
+					
+		equation.content = 'В  неполном квадратном уравнение<BR>' +b+ ' x<sup>2</sup> -  ' +(a*b)+ 'x = 0<BR>вычислите корни <BR>' ;
+		equation.trueAnswer1 = x1;
+		equation.trueAnswer2 = x2;
+		return equation;
+	}
+
+</script>
+<footer id="footer"><div>&copy;  Владимир Спирин, 2019-2020, e-mail:  <a href='mailto:vspiri@mail.ru'>vspiri@mail.ru</a></div></footer>
+
+</body>
+</html>

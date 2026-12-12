@@ -1,0 +1,121 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Сложение 10  и чисел от 0 до 10</title>
+<link href="../../../style.css" rel="stylesheet">
+<link href="../../../bootstrap/css/bootstrap.css" rel="stylesheet">
+<script src="../../../jquery-3.3.1.min.js"></script>
+<script src="../../../bootstrap/js/bootstrap.js"></script>
+</head>
+<body>
+
+<div class="container">
+<img src="../../../top.jpg">
+
+<p ALIGN=CENTER class="h5"><span>Сложение 10  и чисел от 0 до 10</span></p><BR>
+<div id="zadanie" class="h5">
+	<span id="x" class="variable"></span>
+	<span> + </span>
+	<span id="y" class="variable"></span>
+	<span> = </span>
+	<input type="text" id="answer" />
+	<input type="submit" value="Проверить" onclick="check()" />
+</div>
+
+<p  class="h5">
+<span id="result"></span><br>
+<span>Количество ошибок: </span>
+<span id="z" class="variable"></span><BR>
+<span id="reschenoSoobshenie">Решено примеров: </span>
+<span id="counter" class="variable"></span><BR>
+<span id="ostalosSoobshenie">Осталось примеров:</span> <span id="d" class="variable"></span><BR><BR>
+
+</p>
+
+Следующее :<BR>
+<A HREF="slozh_tabl.html">Таблица сложения от 0 до 10</A><BR><BR>
+<div class="h5">	<A HREF="../../../index.html"> Главная</A></div><BR>
+</div>
+
+<script>
+
+	
+	var xElem = document.getElementById("x");
+	var yElem = document.getElementById("y");
+	var zElem = document.getElementById("z");                 //счетчик ошибок
+    var dElem = document.getElementById("d");                //счетчик оставшихся заданий
+	var counterElem = document.getElementById("counter");    //счетчик оставшихся заданий
+	var answerElem = document.getElementById("answer");     //ответ
+	answerElem.onkeypress = handle;                        //подпрограмма возможностью пользования клавиши enter
+	
+	// init global variables
+	var y = 10,  //ввод первоначальных данных
+		x = 0,
+		d = 22,
+		z = 0,
+		counter = 0;
+	
+	initElems();                 //присвоение переменным значения для вывода на экран
+	
+	
+
+	function check() {
+		var answer = answerElem.value;
+		answer = parseInt(answer, 10);
+				
+		if (x+y==answer) {
+			document.getElementById("result").innerHTML = "Верно";
+            document.getElementById("answer").value = "";
+            d = d-1;
+			counter = counter + 1;
+            if (d<12) {
+			setValues2();
+			}
+			   else {setValues1(); }
+			
+		} else {
+			document.getElementById("result").innerHTML = "Не верно";
+			document.getElementById("answer").value = "";
+            z = z+1; //увеличение счетчика ошибок
+		}
+        if (d == 0) {
+			document.getElementById("zadanie").style.display = "none";
+			document.getElementById("result").innerHTML = "Отлично! Тест пройден!";
+			document.getElementById("ostalosSoobshenie").style.display = "none";
+			document.getElementById("d").style.display = "none";
+			
+		}   
+		initElems();              //вызывается функция чтобы отобразить данные на экране
+	}
+	
+	function setValues1() {        //функция для смены множителей 
+		x=x+1;
+		if (x>10) {	x = x - 11;	} 
+	}
+	function setValues2() {        //функция для смены множителей 
+//		y=y+1;
+//		if (y > 10) {y = y-10;	}
+		x=x+7;
+		if (x>10) {	x = x - 11;	} 
+	}
+	
+	function handle(event) {      //функция для возможности ввода клавишей enter совместно с кнопкой "проверить"
+		if (event.keyCode == 13) {
+			check();
+		}
+	}
+
+	function initElems() {          //функция отображения данных на экран
+		xElem.innerHTML = x;	// первое слагаемое
+		yElem.innerHTML = y;	// второе слагаемое
+		zElem.innerHTML = z;    // количество ошибок
+		dElem.innerHTML = d;    // счетчик оставшихся примеров
+        counterElem.innerHTML = counter; //счетчик решенных примеров
+	  }
+	
+</script>
+</div>
+</body>
+</html>
+

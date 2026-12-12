@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="../../style.css" rel="stylesheet">
+<link href="../../bootstrap/css/bootstrap.css" rel="stylesheet">
+<script src="../../jquery-3.3.1.min.js"></script>
+<script src="../../bootstrap/js/bootstrap.js"></script>
+<title>Уравнение с неизвестной в левой и правой части</title>
+</head>
+<body>
+<div class="wrapper">
+<div class="container">
+<img src="../../top.jpg">
+
+<p  class="h6"><span>Уравнение с неизвестной в левой и правой части</span></p><BR>
+
+<div class="row">
+	<div class="col-sm-6">
+	<div id="zadanie" >
+		<!-- <span>Если </span> -->
+		<span id="equation" class="variable"></span><BR>
+		<!-- <span>, тогда x = </span> -->
+		<input type="text" id="answer" size="10"/>
+		<input type="submit" value="Проверить" onclick="check()" />
+	</div>
+	
+<BR>
+		<p  class="h6">
+			<span id="result"></span><br>
+			<span>Количество ошибок: </span>
+			<span id="z" class="variable"></span><BR>
+			<span id="reschenoSoobshenie">Решено примеров: </span>
+			<span id="counter" class="variable"></span><BR>
+			<span id="ostalosSoobshenie">Осталось примеров:</span> 
+			<span id="d" class="variable"></span>
+		</p>
+<!-- Следующее :<BR> -->
+ <!-- <A HREF="urav12.html">Задачи на составление и решение уравнений из 3-х слогаемых</A><BR><BR> -->
+
+ <div class="h6">	<A HREF="../../index.html"> Главная</A></div><BR>
+</div>
+
+
+<div class="col-sm-6">
+	Решение примера:<BR><BR>
+<span id="help"></span>	
+</div>
+</div>
+</div>
+
+	<footer><div>&copy;  Владимир Спирин, 2019-2020, e-mail:  <a href='mailto:vspiri@mail.ru'>vspiri@mail.ru</a></div></footer>
+</div>
+
+<!-- <A HREF="" id="link">Главная</A><BR> -->
+<script>
+
+	var equationElem = document.getElementById('equation'),
+		answerElem = document.getElementById('answer'),
+		resultElem = document.getElementById('result'),
+		zadanieElem = document.getElementById('zadanie'),
+		ostalosSoobshenieElem = document.getElementById('ostalosSoobshenie'),
+		zElem = document.getElementById("z"),
+		dElem = document.getElementById("d"),
+		counterElem = document.getElementById("counter"),    //счетчик оставшихся заданий
+		helpElem = document.getElementById("help"),
+		
+		// текущее уравнение
+		currentEquation,
+		
+		d = 5, // счетчик оставшихся примеров
+		z = 0, // счетчик ошибок
+		counter = 0; // счетчик решенных примеров
+	
+	answerElem.onkeypress = handle;
+	
+	generateEquation();
+	viewEquation();
+	viewInfo();
+	
+	function check() {
+		var answer = answerElem.value;
+		if (currentEquation.trueAnswer==answer) {         // как применить фунуцию 
+		//if (x==answer) {         // как применить фунуцию 
+			resultElem.innerHTML = "Верно";
+            d = d-1;
+			counter = counter + 1;
+            generateEquation();
+			viewEquation();
+		} else {
+			resultElem.innerHTML = "Не верно";
+            z = z + 1; //увеличение счетчика ошибок
+		}
+		
+		answerElem.value = "";
+		
+		if (d == 0) {
+			zadanieElem.style.display = "none";
+			resultElem.innerHTML = "Молодец! Тест пройден!";
+			ostalosSoobshenieElem.innerHTML = "Количество решенных примеров: ";
+			d = counter;
+		}
+		viewInfo();
+		
+	}
+	
+	// СГЕНЕНИРИРОВАТЬ УРАВНЕНИЕ
+	function generateEquation() {
+		if (counter < 1) {
+			currentEquation = getEquation_1();
+		} else if (counter < 2){
+			currentEquation = getEquation_2();
+		} else if (counter < 3){
+			currentEquation = getEquation_3();
+		} else if (counter < 4){
+			currentEquation = getEquation_4();
+		} else {
+			currentEquation = getEquation_5();
+		}
+	}
+		
+	
+	function handle(event) {      //функция для возможности ввода клавишей enter совместно с кнопкой "проверить"
+		if (event.keyCode == 13) {
+			check();
+		}
+	}
+
+	function viewEquation() {
+		equationElem.innerHTML = currentEquation.content;	// вывод на экран уравнения
+		helpElem.innerHTML = currentEquation.help;
+
+    }
+	
+	function viewInfo() {
+		zElem.innerHTML = z;        // вывод на экран количества оставшихся примеров
+		dElem.innerHTML = d;		// вывод на экран 
+		counterElem.innerHTML = counter; //счетчик решенных примеров
+	}
+	
+	function randomInteger(min, max) {
+		var rand = min - 0.5 + Math.random() * (max - min + 1)
+		rand = Math.round(rand);
+		return rand;
+	}
+	
+	
+	// 3*(5x-4)-8x=4x+9!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_1() {
+		var equation = {};
+		var a = randomInteger(2, 3),
+			b = randomInteger(5, 6),
+			c = randomInteger(1, 2),
+		    d = randomInteger(2, 3),
+			e = randomInteger(2, 4),
+			x = randomInteger(1, 4),
+			f= a*(b*x-c)-d*x,
+			h= f-e*x;
+			
+		equation.content =  a+'('+b+'x-'+c+')-'+d+'x  =  ' +e+'x+'+(f-e*x);
+		equation.trueAnswer = x;
+		equation.help = 'Раскрываем скобки <BR>' +a+'&middot;'+b+'x-'+a+'&middot;'+c+'-'+d+'x  =  ' +e+'x+'+(f-e*x)+'<BR>'
+		+(a*b)+'x-'+(a*c)+'-'+d+'x  =  ' +e+'x+'+(f-e*x)+'<BR>'
+		+(a*b-d)+'x-'+(a*c)+'  =  ' +e+'x+'+(f-e*x)+'<BR>'
+		+e+'<B>x</B> из правой части уравнения переносим <BR>с противоположным знаком в левую,<BR> а число -'+(a*c)+' из  левой части уравнения <BR>с противоположным знаком переносим в правую:<BR>'
+		+(a*b-d)+'x-'+e+'x = '+(a*c)+'+'+(f-e*x)+'<BR>'
+		+(a*b-d-e)+'x = '+(a*c+f-e*x)+'<BR>'
+		+'x='+(a*c+f-e*x)+':'+(a*b-d-e)+'='+(a*c+f-e*x)/(a*b-d-e);
+		
+		return equation;
+		
+	}
+	
+	// 3*(5x-4)-8x=4x+9!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_2() {
+		var equation = {};
+		var a = randomInteger(2, 3),
+			b = randomInteger(5, 6),
+			c = randomInteger(1, 2),
+		    d = randomInteger(2, 3),
+			e = randomInteger(2, 4),
+			x = randomInteger(1, 4),
+			f= a*(b*x-c)-d*x,
+			h= f-e*x;
+			
+		equation.content =  a+'('+b+'x-'+c+')-'+d+'x  =  ' +e+'x+'+(f-e*x);
+		equation.trueAnswer = x;
+		equation.help = 'Решение как в предыдущем примере';
+		
+		return equation;
+		
+	}
+	
+	// 19x-8(x-3)=66-3x!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_3() {
+		var equation = {};
+		var a = randomInteger(8, 11),
+			b = randomInteger(2, 6),
+			c = randomInteger(1, 3),
+		    d = randomInteger(2, 5),
+			x = randomInteger(4, 7),
+			e= a*x-b*(x-c)+d*x;
+			
+		equation.content =  a+'x-'+b+'(x-'+c+')  =  ' +e+'-'+d+'x';
+		equation.trueAnswer = x;
+		equation.help = 'Решение как в предыдущем примере<BR>Учесть, что если перед скобками стоит знак "-", <BR>то при раскрытии скобок знаки меняются на противоположные'+
+		'<BR>Например:<BR> 49-5(x-3)= 49-5x+5&middot;3=49-5x+15<BR>49-5(x+3)= 49-5x-5&middot;3=49-5x-15<BR>'+
+		'Если перед скобками стоит знак "+", <BR>то знаки при раскрытии скобок не меняются'+
+		'<BR>Например:<BR> 49+5(x-3)= 49+5x-5&middot;3=49+5x-15<BR>49+5(x+3)= 49+5x+5&middot;3=49+5x+15';
+		return equation;
+		
+	}
+	// 19x-8(x-3)=66-3x!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_4() {
+		var equation = {};
+		var a = randomInteger(10, 15),
+			b = randomInteger(4, 8),
+			c = randomInteger(1, 3),
+		    d = randomInteger(2, 5),
+			x = randomInteger(4, 7),
+			e= a*x-b*(x-c)+d*x;
+			
+		equation.content =  a+'x-'+b+'(x-'+c+')  =  ' +e+'-'+d+'x';
+		equation.trueAnswer = x;
+		equation.help = 'Решение как в предыдущем примере<BR>Учесть, что если перед скобками стоит знак "-", <BR>то при раскрытии скобок знаки меняются на противоположные'+
+		'<BR>Например:<BR> 49-5(x-3)= 49-5x+5&middot;3=49-5x+15<BR>49-5(x+3)= 49-5x-5&middot;3=49-5x-15<BR>'+
+		'Если перед скобками стоит знак "+", <BR>то знаки при раскрытии скобок не меняются'+
+		'<BR>Например:<BR> 49+5(x-3)= 49+5x-5&middot;3=49+5x-15<BR>49+5(x+3)= 49+5x+5&middot;3=49+5x+15';
+		return equation;
+		
+	}
+	
+	
+	
+	
+	
+	// 19x-8(x-3)=66-3x!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_5() {
+		var equation = {};
+		var a = randomInteger(10, 15),
+			b = randomInteger(4, 8),
+			c = randomInteger(1, 3),
+		    d = randomInteger(2, 5),
+			x = randomInteger(4, 7),
+			e= a*x-b*(x-c)+d*x;
+			
+		equation.content =  a+'x-'+b+'(x-'+c+')  =  ' +e+'-'+d+'x';
+		equation.trueAnswer = x;
+		equation.help = 'Решение как в предыдущем примере<BR>Учесть, что если перед скобками стоит знак "-", <BR>то при раскрытии скобок знаки меняются на противоположные'+
+		'<BR>Например:<BR> 49-5(x-3)= 49-5x+5&middot;3=49-5x+15<BR>49-5(x+3)= 49-5x-5&middot;3=49-5x-15<BR>'+
+		'Если перед скобками стоит знак "+", <BR>то знаки при раскрытии скобок не меняются'+
+		'<BR>Например:<BR> 49+5(x-3)= 49+5x-5&middot;3=49+5x-15<BR>49+5(x+3)= 49+5x+5&middot;3=49+5x+15';
+		return equation;
+		
+	}
+	
+</script>
+
+
+
+</body>
+</html>

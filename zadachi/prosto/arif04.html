@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="../../style.css" rel="stylesheet">
+<link href="../../bootstrap/css/bootstrap.css" rel="stylesheet">
+<script src="../../jquery-3.3.1.min.js"></script>
+<script src="../../bootstrap/js/bootstrap.js"></script>
+<title>Задачи на больше - меньше в 2 действия (сложение, умножение, вычитание, деление)</title>
+</head>
+<body>
+
+<div class="container">
+<img src="../../top.jpg">
+
+<p  class="h6"><span>Задачи на больше - меньше в 2 действия (сложение, умножение, вычитание, деление)</span></p><BR>
+
+<div class="left">
+	<div id="zadanie" class="h6">
+		<!-- <span>Если </span> -->
+		<span id="equation" class="variable"></span><BR>
+		<!-- <span>, тогда x = </span> -->
+		<input type="text" id="answer" size="10"/>
+		<input type="submit" value="Проверить" onclick="check()" />
+	</div>
+<BR>
+		<p  class="h6">
+			<span id="result"></span><br>
+			<span>Количество ошибок: </span>
+			<span id="z" class="variable"></span><BR>
+			<span id="reschenoSoobshenie">Решено примеров: </span>
+			<span id="counter" class="variable"></span><BR>
+			<span id="ostalosSoobshenie">Осталось примеров:</span> 
+			<span id="d" class="variable"></span>
+		</p>
+<!-- Следующее :<BR>
+ <A HREF="universal_training22.html">Решение уравнений в два действия (вычитание и деление )</A><BR><BR>
+ -->
+ <div class="h6">	<A HREF="../../index.html"> Главная</A></div><BR>
+</div>
+
+<!-- <div class="right"> -->
+	<!-- Подсказка:<BR><BR> -->
+	<!-- Если 2x-3=9 тогда <BR>1) 2x=9+3=12<BR> 2) x=12:2=6<BR><BR><BR> -->
+	<!-- Если 35:(x-3)=7 тогда <BR>1) x-3=35:7=5<BR> 2) x=5+3=9<BR><BR><BR> -->
+  <!-- </div> -->
+</div>
+
+
+
+<!-- <A HREF="" id="link">Главная</A><BR> -->
+<script>
+
+	var equationElem = document.getElementById('equation'),
+		answerElem = document.getElementById('answer'),
+		resultElem = document.getElementById('result'),
+		zadanieElem = document.getElementById('zadanie'),
+		ostalosSoobshenieElem = document.getElementById('ostalosSoobshenie'),
+		zElem = document.getElementById("z"),
+		dElem = document.getElementById("d"),
+		counterElem = document.getElementById("counter"),    //счетчик оставшихся заданий
+		
+		// текущее уравнение
+		currentEquation,
+		
+		d = 12, // счетчик оставшихся примеров
+		z = 0, // счетчик ошибок
+		counter = 0; // счетчик решенных примеров
+	
+	answerElem.onkeypress = handle;
+	
+	generateEquation();
+	viewEquation();
+	viewInfo();
+	
+	function check() {
+		var answer = answerElem.value;
+		if (currentEquation.trueAnswer==answer) {         // как применить фунуцию 
+		//if (x==answer) {         // как применить фунуцию 
+			resultElem.innerHTML = "Верно";
+            d = d-1;
+			counter = counter + 1;
+            generateEquation();
+			viewEquation();
+		} else {
+			resultElem.innerHTML = "Не верно";
+            z = z + 1; //увеличение счетчика ошибок
+		}
+		
+		answerElem.value = "";
+		
+		if (d == 0) {
+			zadanieElem.style.display = "none";
+			resultElem.innerHTML = "Молодец! Тест пройден!";
+			ostalosSoobshenieElem.innerHTML = "Количество решенных примеров: ";
+			d = counter;
+		}
+		viewInfo();
+		
+	}
+	
+	// СГЕНЕНИРИРОВАТЬ УРАВНЕНИЕ
+	function generateEquation() {
+		if (counter < 1) {
+			currentEquation = getEquation_1();
+		} else if (counter < 2){
+			currentEquation = getEquation_2();
+		} else if (counter < 3){
+			currentEquation = getEquation_3();
+		} else if (counter < 4){
+			currentEquation = getEquation_4();
+		} else if (counter < 5){
+			currentEquation = getEquation_5();
+		} else if (counter < 6){
+			currentEquation = getEquation_6();
+		} else if (counter < 7){
+			currentEquation = getEquation_7();
+		} else if (counter < 8){
+			currentEquation = getEquation_8();
+		} else if (counter < 9){
+			currentEquation = getEquation_9();
+		} else if (counter < 10){
+			currentEquation = getEquation_10();
+		} else if (counter < 11){
+			currentEquation = getEquation_11();
+		} else {
+			currentEquation = getEquation_12();
+		}
+	}
+		
+	
+	function handle(event) {      //функция для возможности ввода клавишей enter совместно с кнопкой "проверить"
+		if (event.keyCode == 13) {
+			check();
+		}
+	}
+
+	function viewEquation() {
+		equationElem.innerHTML = currentEquation.content;	// вывод на экран уравнения
+
+    }
+	
+	function viewInfo() {
+		zElem.innerHTML = z;        // вывод на экран количества оставшихся примеров
+		dElem.innerHTML = d;		// вывод на экран 
+		counterElem.innerHTML = counter; //счетчик решенных примеров
+	}
+	
+	function randomInteger(min, max) {
+		var rand = min - 0.5 + Math.random() * (max - min + 1)
+		rand = Math.round(rand);
+		return rand;
+	}
+	
+	
+	// У Ани a   мячиков. У Светы  на b мячика больше. Сколько мячиков у них вместе?!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_1() {
+		var equation = {};
+		var a = randomInteger(5, 9),  //ввод первоначальных данных
+		    b = randomInteger(2, 4),
+			c = a+b,
+			x = a + c;
+			
+		equation.content = 'У Ани ' + a + ' мячиков. <BR>У Светы на ' + b + ' мячика больше. <BR>Сколько мячиков у них вместе? ';
+		equation.trueAnswer = x;
+		return equation;
+		
+	}
+	// У Ани a   мячиков. У Светы  в b раза больше. Сколько мячиков у них вместе?!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_2() {
+		var equation = {};
+		var a = randomInteger(5, 9),  //ввод первоначальных данных
+		    b = randomInteger(2, 4),
+			c = a*b,
+			x = a + c;
+			
+		equation.content = 'У Ани ' + a + ' мячиков. <BR>У Светы в ' + b + ' раза больше. <BR>Сколько мячиков у них вместе? ';
+		equation.trueAnswer = x;
+		return equation;
+		
+	}
+	// У Ани a   мячиков. У Светы  в b раза больше. На сколько у Светы больше мячиков чем у Ани?!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_3() {
+		var equation = {};
+		var a = randomInteger(5, 9),  //ввод первоначальных данных
+		    b = randomInteger(2, 4),
+			c = a*b,
+			x = c-a;
+			
+		equation.content = 'У Ани ' + a + ' мячиков. <BR>У Светы в ' + b + ' раза больше. <BR>На сколько у Светы больше мячиков чем у Ани? ';
+		equation.trueAnswer = x;
+		return equation;
+		
+	}
+	// У Ани a   мячиков. У Светы  c мячиков. Во  сколько раз у Светы больше мячиков чем у Ани?!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_4() {
+		var equation = {};
+		var a = randomInteger(5, 9),  //ввод первоначальных данных
+		    b = randomInteger(2, 4),
+			c = a*b,
+			x = b;
+			
+		equation.content = 'У Ани ' + a + ' мячиков. <BR>У Светы  ' + c + ' мячиков. <BR>Во  сколько раз у Светы больше мячиков чем у Ани? ';
+		equation.trueAnswer = x;
+		return equation;
+	}	
+	
+	// Кисточка для рисования стоит а рублей. Карандаш стоит на в рубля меньше. Сколько стоит карандаш и кисточка вместе?  !!!!!!!!!
+	function getEquation_5() {
+		var equation = {};
+		var a = randomInteger(5, 10),
+		    b = randomInteger(2, 4),
+			c=a-b,
+			x =a +c;
+		equation.content = 'Кисточка для рисования стоит ' + a + ' рублей. <BR>Карандаш стоит на ' + b + ' рубля меньше. <BR>Сколько стоят карандаш и кисточка вместе?  ';
+		equation.trueAnswer = x;
+		return equation;
+	}
+	
+		// Кисточка для рисования стоит c рублей. Карандаш стоит в b раза  меньше. Сколько стоит карандаш и кисточка вместе?  !!!!!!!!!
+	function getEquation_6() {
+		var equation = {};
+		var a = randomInteger(5, 10),
+		    b = randomInteger(2, 4),
+			c=a*b,
+			x =a+c;
+		equation.content = 'Кисточка для рисования стоит ' + c + ' рублей. <BR>Карандаш стоит в ' + b + ' раза меньше. <BR>Сколько стоят карандаш и кисточка вместе?  ';
+		equation.trueAnswer = x;
+		return equation;
+	}
+		
+		// Кисточка для рисования стоит c рублей. Карандаш стоит в b раза  меньше. На сколько кисточка дороже карандаша?  !!!!!!!!!
+	function getEquation_7() {
+		var equation = {};
+		var a = randomInteger(5, 10),
+		    b = randomInteger(2, 4),
+			c=a*b,
+			x =c-a;
+		equation.content = 'Кисточка для рисования стоит ' + c + ' рублей. <BR>Карандаш стоит в ' + b + ' раза меньше. <BR>На сколько рублей  кисточка дороже карандаша?';
+		equation.trueAnswer = x;
+		return equation;
+	}
+		// Кисточка для рисования стоит c рублей. Карандаш стоит  a рублей. Во сколько раз  кисточка дороже карандаша?  !!!!!!!!!
+	function getEquation_8() {
+		var equation = {};
+		var a = randomInteger(5, 10),
+		    b = randomInteger(2, 4),
+			c=a*b,
+			x =b;
+		equation.content = 'Кисточка для рисования стоит ' + c + ' рублей. <BR>Карандаш стоит  ' + a + ' рублей. <BR>Во сколько раз  кисточка дороже карандаша?';
+		equation.trueAnswer = x;
+		return equation;
+	}
+	
+	
+		// Николай сделал на a игрушки  больше, чем Пётр. Сколько игрушек они сделали вместе, если  Николай сделал b игрушек!!!!!!!
+	function getEquation_9() {
+		var equation = {};
+		var a = randomInteger(3, 6),
+		    b = randomInteger(2, 4),  //ввод первоначыльных данных
+			c = a+b,
+			x=a+c;
+		equation.content = 'Николай сделал на ' + b + ' игрушки  больше, чем Пётр. <BR>Сколько игрушек они сделали вместе,<BR>если  Николай сделал ' + c + ' игрушек?  ';
+		equation.trueAnswer = x;
+		return equation;
+	}
+	// Николай сделал в b раза  больше, чем Пётр. Сколько игрушек они сделали вместе, если  Николай сделал b игрушек!!!!!!!
+	function getEquation_10() {
+		var equation = {};
+		var a = randomInteger(3, 6),
+		    b = randomInteger(2, 4),  //ввод первоначыльных данных
+			c = a*b,
+			x=a+c;
+		equation.content = 'Николай сделал в ' + b + ' раза игрушек  больше, чем Пётр. <BR>Сколько игрушек они сделали вместе, <BR>если  Николай сделал ' + c + ' игрушек?  ';
+		equation.trueAnswer = x;
+		return equation;
+	}
+     // Николай сделал в b раза  больше, чем Пётр. На сколько игрушек Николай сделал больше, чем Пётр,  если  Николай сделал с игрушек!!!!!!!
+	function getEquation_11() {
+		var equation = {};
+		var a = randomInteger(3, 6),
+		    b = randomInteger(2, 4),  //ввод первоначыльных данных
+			c = a*b,
+			x=c-a;
+		equation.content = 'Николай сделал в ' + b + ' раза игрушек  больше, чем Пётр. <BR>На сколько игрушек Николай сделал больше, чем Пётр <BR>если  Николай сделал ' + c + ' игрушек?  ';
+		equation.trueAnswer = x;
+		return equation;
+	}
+	
+	 // Николай сделал  c игрушек. Во сколько раз Николай   сделал игрушек больше  , чем Пётр,  если  Пётр сделал a игрушек!!!!!!!
+	function getEquation_12() {
+		var equation = {};
+		var a = randomInteger(3, 6),
+		    b = randomInteger(2, 4),  //ввод первоначыльных данных
+			c = a*b,
+			x=b;
+		equation.content = 'Николай сделал ' + c + ' игрушек. <BR>Во сколько раз Николай   сделал игрушек больше  , чем Пётр, <BR>если  Пётр сделал ' + a + ' игрушек?  ';
+		equation.trueAnswer = x;
+		return equation;
+	}
+    
+	
+	
+
+</script>
+
+<footer id="footer"><div>&copy;  Владимир Спирин, 2019-2020, e-mail:  <a href='mailto:vspiri@mail.ru'>vspiri@mail.ru</></div></footer>
+
+</body>
+</html>

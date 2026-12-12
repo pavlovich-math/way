@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="../../style.css" rel="stylesheet">
+<link href="../../bootstrap/css/bootstrap.css" rel="stylesheet">
+<script src="../../jquery-3.3.1.min.js"></script>
+<script src="../../bootstrap/js/bootstrap.js"></script>
+<title>Деление целых и десятичных чисел</title>
+</head>
+<body>
+
+<div class="container">
+<div ALIGN=CENTER><img src="../../pic/zen_div.gif"></div>
+<p ALIGN=CENTER class="h5"><span>Деление целых и десятичных чисел</span></p><BR>
+
+<div class="left">
+	<div id="zadanie"   class="h5">
+		<span id="equation" class="variable"></span>
+		<input type="text" id="answer" />
+		<input type="submit" value="Проверить" onclick="check()" />
+	</div>
+
+<p  class="h5">
+<span id="result"></span><br>
+<span>Количество ошибок: </span>
+<span id="z" class="variable"></span><BR>
+<span id="reschenoSoobshenie">Решено примеров: </span>
+<span id="counter" class="variable"></span><BR>
+<span id="ostalosSoobshenie">Осталось примеров:</span> <span id="d" class="variable"></span>
+</p>
+<BR><BR>
+<div class="h5">	<A HREF="../../index.html"> Главная</A></div><BR>
+</div>
+<div class="right">
+	Подсказка:  <BR>смотри картинку!<BR><BR>
+	
+	
+    Внимание!! <BR>В ответе ставить не запятую, а точку.
+</div>
+</div>
+
+
+<!-- <A HREF="" id="link">Главная</A><BR> -->
+<script>
+
+	var equationElem = document.getElementById('equation'),
+		answerElem = document.getElementById('answer'),
+		resultElem = document.getElementById('result'),
+		zadanieElem = document.getElementById('zadanie'),
+		ostalosSoobshenieElem = document.getElementById('ostalosSoobshenie'),
+		zElem = document.getElementById("z"),
+		dElem = document.getElementById("d"),
+	    counterElem = document.getElementById("counter"),    //счетчик оставшихся заданий
+	
+		// текущее уравнение
+		currentEquation,
+		
+		d = 18, // счетчик оставшихся примеров
+		z = 0, // счетчик ошибок
+		counter = 0; // счетчик решенных примеров
+	   
+	answerElem.onkeypress = handle;
+	
+	generateEquation();
+	viewEquation();
+	viewInfo();
+		
+	function check() {
+		var answer = answerElem.value;
+		if (currentEquation.trueAnswer==answer) {         // как применить фунуцию 
+		//if (x==answer) {         // как применить фунуцию 
+			resultElem.innerHTML = "Верно";
+            d = d-1;
+			counter = counter + 1;
+            generateEquation();
+			viewEquation();
+		} else {
+			resultElem.innerHTML = "Не верно";
+            z = z + 1; //увеличение счетчика ошибок
+		}
+		
+		answerElem.value = "";
+		
+		if (d == 0) {
+			zadanieElem.style.display = "none";
+			document.getElementById("result").innerHTML = "Молодец! Тест пройден!";
+			document.getElementById("ostalosSoobshenie").style.display = "none";
+			document.getElementById("d").style.display = "none";
+			
+			}
+		viewInfo();
+		
+	}
+	
+	// СГЕНЕНИРИРОВАТЬ УРАВНЕНИЕ
+	function generateEquation() {
+		if (d > 15) {
+			currentEquation = getEquation_3();
+		} else if (d > 12){
+			currentEquation = getEquation_4();
+		} else if (d > 9){
+			currentEquation = getEquation_5();
+		} else if (d > 6){
+			currentEquation = getEquation_2();
+		} else if (d > 3){
+			currentEquation = getEquation_1();
+		} else {
+			currentEquation = getEquation_6();
+		}
+	}
+		
+	
+	function handle(event) {      //функция для возможности ввода клавишей enter совместно с кнопкой "проверить"
+		if (event.keyCode == 13) {
+			check();
+		}
+	}
+
+	function viewEquation() {
+		equationElem.innerHTML = currentEquation.content;	// вывод на экран уравнения
+    }
+	
+	function viewInfo() {
+		zElem.innerHTML = z;        // вывод на экран количества оставшихся примеров
+		dElem.innerHTML = d;		// вывод на экран 
+		counterElem.innerHTML = counter; //счетчик решенных примеров
+	}
+	
+	function randomInteger(min, max) {
+		var rand = min - 0.5 + Math.random() * (max - min + 1)
+		rand = Math.round(rand);
+		return rand;
+	}
+	
+	
+	// RENAME 3.5:5=!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_1() {
+		var equation = {};
+		var x0 = randomInteger(2, 9),  //ввод первоначальных данных
+		   	x=Math.round((x0)*10)/100,
+			b = randomInteger(2, 9),  //ввод первоначальных данных
+		    //b= Math.round((b0)*10)/100,
+		    //x=Math.round((x0)*10)/10,
+			a0=b*x;
+		    a=Math.round((a0)*10)/10;//Усложняю Пытаюсь уйти от компьютерной ошибки, связанной с получением очень большой дроби
+		equation.content = a + ' : ' + b +' = ';
+		equation.trueAnswer = x;
+		return equation;
+		
+	}
+	
+	// RENAME 3.5:0.5 = x!!!!!!!!!
+	function getEquation_2() {
+		var equation = {};
+		var x = randomInteger(2, 9),  //ввод первоначальных данных
+		   	//x=Math.round((x0)*10)/100,
+			b0 = randomInteger(2, 9),  //ввод первоначальных данных
+		    b= Math.round((b0)*10)/100,
+		    //x=Math.round((x0)*10)/10,
+			a0=b*x,
+		    a=Math.round((a0)*10)/10;//Усложняю Пытаюсь уйти от компьютерной ошибки, связанной с получением очень большой дроби
+		
+		equation.content = a + ' : ' + b +' = ';
+		equation.trueAnswer = x;
+		return equation;
+	}
+	// RENAME a/5= x!!!!!!!
+	function getEquation_3() {
+		var equation = {};
+		var c =  randomInteger(0, 4),
+		    d =  randomInteger(1, 4),
+			a = 5*c + d,
+			b = 5,
+			x0 = a/b,  //ввод первоначальных данных
+		    x = Math.round((x0)*10)/10;//Усложняю Пытаюсь уйти от компьютерной ошибки, связанной с получением очень большой дроби
+			
+		equation.content = a + ' : ' + b +' = ';
+		equation.trueAnswer = x;
+		return equation;
+	}
+    // RENAME a/2=x!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_4() {
+		var equation = {};
+		var c =  randomInteger(0, 9),
+		    a = 2*c + 1,
+			b = 2,
+			x0 = a/b,  //ввод первоначальных данных
+		    x = Math.round((x0)*10)/10;//Усложняю Пытаюсь уйти от компьютерной ошибки, связанной с получением очень большой дроби
+			
+		equation.content = a + ' : ' + b +' = ';
+		equation.trueAnswer = x;
+		return equation;
+		
+	}
+	
+	// RENAME a/4=x
+	function getEquation_5() {
+		var equation = {};
+		var c =  randomInteger(0, 4),
+		    d =  randomInteger(1, 3),
+			a = 4*c + d,
+			b = 4,
+			x0 = a/b,  //ввод первоначальных данных
+		    x = Math.round((x0)*100)/100;//Усложняю Пытаюсь уйти от компьютерной ошибки, связанной с получением очень большой дроби
+			
+		
+		equation.content = a + ' : ' + b +' = ';
+		equation.trueAnswer = x;
+		return equation;
+	}
+	// RENAME 0.28/0.7 =x
+	function getEquation_6() {
+		var equation = {};
+		var x0 = randomInteger(2, 9),  //ввод первоначальных данных
+		    x = Math.round((x0)*1)/10,
+			b0 = randomInteger(2, 9),  //ввод первоначальных данных
+		    b= Math.round((b0)*1)/10,
+		    a0 = x*b,
+			a = Math.round((a0)*100)/100;//Усложняю Пытаюсь уйти от компьютерной ошибки, связанной с получением очень большой дроби
+		equation.content = a + ' : ' + b +' = ';
+		equation.trueAnswer = x;
+		return equation;
+	}
+	//alert(Math.round((y)*100)/100); Эксперемент с округлением
+	//	alert(Math.ceil((y)*100)/100);
+    //    (Math.ceil((y)*100)/100); - округляет в большую сторону
+</script>
+</body>
+</html>

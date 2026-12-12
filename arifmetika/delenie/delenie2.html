@@ -1,0 +1,108 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Деление на 1-значное число</title>
+<link href="../../style.css" rel="stylesheet">
+<link href="../../bootstrap/css/bootstrap.css" rel="stylesheet">
+<script src="../../jquery-3.3.1.min.js"></script>
+<script src="../../bootstrap/js/bootstrap.js"></script>
+</head>
+<body>
+
+<div class="container">
+<img src="../../top.jpg"><link href="../../style.css" rel="stylesheet">
+<p ALIGN=CENTER class="h5"><span>Деление на 1-значное число</span></p><BR>
+<div id="zadanie" class="h5">
+	<span id="x" class="variable"></span>
+	<span> : </span>
+	<span id="y" class="variable"></span>
+	<span> = </span>
+	<input type="text" id="answer" />
+	<input type="submit" value="Проверить" onclick="check()" />
+</div>
+<div  class="h5">
+<span id="result"></span><br>
+<span>Количество ошибок:</span>
+<span id="z" class="variable"></span><BR>
+<span id="ostalosSoobshenie">Количество оставшихся примеров:</span>
+<span id="d" class="variable"></span><BR><BR>
+
+
+<A HREF="../../index.html">На главную</A><BR>
+</div>
+</div>
+
+
+
+<script>
+
+	
+	var xElem = document.getElementById("x");
+	var yElem = document.getElementById("y");
+	var zElem = document.getElementById("z");                 //счетчик ошибок
+        var dElem = document.getElementById("d");                //счетчик оставшихся заданий
+	var answerElem = document.getElementById("answer");     //ответ
+	answerElem.onkeypress = handle;                        //подпрограмма возможностью пользования клавиши enter
+	
+	// init global variables
+	var y = randomInteger(2, 9),  //ввод первоначыльных данных
+		c = randomInteger(11, 99),
+		x = c*y,
+		d = 20,
+		z = 0,
+		counter = 0;
+	
+	initElems();                 //присвоение переменным значения для вывода на экран
+	
+	
+
+	function check() {
+		var answer = answerElem.value;
+		answer = parseInt(answer, 10);
+				
+		if (c==answer) {
+			document.getElementById("result").innerHTML = "Верно";
+            document.getElementById("answer").value = "";
+            d = d-1;
+			counter = counter + 1;
+            setValues();
+		} else {
+			document.getElementById("result").innerHTML = "Не верно";
+			document.getElementById("answer").value = "";
+            z = z+1; //увеличение счетчика ошибок
+		}
+        if (d == 0) {
+			document.getElementById("zadanie").style.display = "none";
+			document.getElementById("result").innerHTML = "Молодец! Тест пройден!";
+			document.getElementById("ostalosSoobshenie").innerHTML = "Количество решенных примеров: ";
+			d = counter;
+		}   
+		initElems();              //вызывается функция чтобы отобразить данные на экране
+	}
+	
+	function setValues() {        //функция для смены множителей 
+		y = randomInteger(2, 9);  
+		c = randomInteger(11, 99);
+		x = c*y;
+	}
+	function handle(event) {      //функция для возможности ввода клавишей enter совместно с кнопкой "проверить"
+		if (event.keyCode == 13) {
+			check();
+		}
+	}
+
+	function initElems() {           //функция отображения данных на экран
+		xElem.innerHTML = c*y;	// delimoe
+		yElem.innerHTML = y;	// delitel
+		zElem.innerHTML = z;    
+		dElem.innerHTML = d;
+    }
+	function randomInteger(min, max) {
+		var rand = min - 0.5 + Math.random() * (max - min + 1)
+		rand = Math.round(rand);
+		return rand;
+	}
+</script>
+</body>
+</html>

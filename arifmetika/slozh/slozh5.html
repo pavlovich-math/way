@@ -1,0 +1,126 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Сложение 3-х однозначных  чисел (устно - переместительный закон сложения)</title>
+<link href="../../style.css" rel="stylesheet">
+<link href="../../bootstrap/css/bootstrap.css" rel="stylesheet">
+<script src="../../jquery-3.3.1.min.js"></script>
+<script src="../../bootstrap/js/bootstrap.js"></script>
+</head>
+<body>
+
+<div class="container">
+<img src="../../top.jpg">
+<p ALIGN=CENTER class="h5"><span>Сложение 3-х однозначных  чисел (устно - переместительный закон сложения)</span></p><BR>
+<div class="left">
+  <div id="zadanie" class="h5">
+	<span id="x" class="variable"></span>
+	<span> + </span>
+	<span id="x2" class="variable"></span>
+	<span> + </span>
+	<span id="x3" class="variable"></span>
+	<span> = </span>
+	<input type="text" id="answer" />
+	<input type="submit" value="Проверить" onclick="check()" />
+  </div>
+<p  class="h5">
+<span id="result"></span><br>
+<span>Количество ошибок:  </span>
+<span id="z" class="variable"></span><BR>
+<span id="ostalosSoobshenie">Осталось примеров:  </span>
+<span id="d" class="variable"></span><BR><BR>
+<A HREF="../../index.html">На главную</A><BR>
+</p>
+</div>
+<div class="right" >
+	Подсказка:<BR><BR>
+	если 2+1+8 тогда: <BR>1) 2+8=10<BR> 2) 10+1=11<BR><BR><BR>
+
+</div>
+</div>
+
+
+
+<script>
+
+	
+	var x1Elem = document.getElementById("x1");
+	var x2Elem = document.getElementById("x2");
+	var x3Elem = document.getElementById("x3");
+	var yElem = document.getElementById("y");
+	var zElem = document.getElementById("z");                 //счетчик ошибок
+    var dElem = document.getElementById("d");                //счетчик оставшихся заданий
+	var eElem = document.getElementById("e");                //3-е слогаемое
+	var answerElem = document.getElementById("answer");     //ответ
+	answerElem.onkeypress = handle;                        //подпрограмма возможностью пользования клавиши enter
+	
+	// init global variables
+	var x1 = randomInteger(1, 9),  //ввод первоначыльных данных
+	    x3 = 10-x1,
+		x2 = randomInteger(1, 9),  
+	    y = x1+x2+x3,              // второе слогаемое
+		d = 10,
+		z = 0,
+		counter = 0;
+	
+	initElems();                 //присвоение переменным значения для вывода на экран
+	
+	
+
+	function check() {
+		var answer = answerElem.value;
+		answer = parseInt(answer);
+				
+		if (y==answer) {
+			document.getElementById("result").innerHTML = "Верно";
+            document.getElementById("answer").value = "";
+            d = d-1;
+			counter = counter + 1;
+            setValues();
+		} else {
+			document.getElementById("result").innerHTML = "Не верно";
+			document.getElementById("answer").value = "";
+            z = z+1; //увеличение счетчика ошибок
+		}
+        if (d == 0) {
+			document.getElementById("zadanie").style.display = "none";
+			document.getElementById("result").innerHTML = "Отлично! Тест пройден!";
+			document.getElementById("ostalosSoobshenie").innerHTML = "Решено примеров: ";
+			d = counter;
+		}   
+		initElems();              //вызывается функция чтобы отобразить данные на экране
+	}
+	
+	function setValues() {        //функция для смены множителей 
+		x1 = randomInteger(1, 9),  //ввод первоначыльных данных
+	    x3 = 10-x1,
+		x2 = randomInteger(1, 9),  
+	    y = x1+x2+x3;
+	}
+	
+	function handle(event) {      //функция для возможности ввода клавишей enter совместно с кнопкой "проверить"
+		if (event.keyCode == 13) {
+			check();
+		}
+	}
+
+	function initElems() {          //функция отображения данных на экран
+		x1Elem.innerHTML = x1;	// первое слагаемое
+		x2Elem.innerHTML = x2;	// первое слагаемое
+		x3Elem.innerHTML = x3;	// первое слагаемое
+		//yElem.innerHTML = y;	// второе слагаемое
+		eElem.innerHTML = e;	// третье слагаемое
+		zElem.innerHTML = z;    // количество ошибок
+		dElem.innerHTML = d;    // счетчик
+      }
+	function randomInteger(min, max) {
+		var rand = min - 0.5 + Math.random() * (max - min + 1)
+		rand = Math.round(rand);
+		return rand;
+	}
+</script>
+</div>
+</body>
+</html>
+

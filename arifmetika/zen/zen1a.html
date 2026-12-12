@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="../../style.css" rel="stylesheet">
+<link href="../../bootstrap/css/bootstrap.css" rel="stylesheet">
+<script src="../../jquery-3.3.1.min.js"></script>
+<script src="../../bootstrap/js/bootstrap.js"></script>
+<title>Умножение и деление целых и десятичных чисел на 0,1; 0,01; 0,001.</title>
+</head>
+<body>
+
+<div class="container">
+<img src="../../pic/zen_10.gif">
+<p class="h5">Умножение и деление целых и десятичных чисел на  0,1; 0,01; 0,001.</p><BR>
+
+<div class="left">
+	<div id="zadanie"   class="h5">
+		<span id="equation" class="variable"></span>
+		<input type="text" id="answer" size="10"/>
+		<input type="submit" value="Проверить" onclick="check()" />
+	</div>
+
+<p  class="h5">
+<span id="result"></span><br>
+<span>Количество ошибок: </span>
+<span id="z" class="variable"></span><BR>
+<span id="reschenoSoobshenie">Решено примеров: </span>
+<span id="counter" class="variable"></span><BR>
+<span id="ostalosSoobshenie">Осталось примеров:</span> <span id="d" class="variable"></span>
+</p>
+<BR><BR>
+Следующее :<BR>
+<A HREF="zen2.html">Сложение и умножение целого числа и десятичного</A><BR><BR>
+<div class="h5">	<A HREF="../../index.html"> Главная</A></div><BR>
+</div>
+
+<div class="right">
+<!-- 	<p  class="h5"> -->
+	Подсказка:<BR>
+	смотри картинку<BR><BR>
+	
+	
+	Внимание!! <BR>В ответе ставить не запятую, а точку.
+<!-- </p> -->
+</div>
+</div>
+
+
+<!-- <A HREF="" id="link">Главная</A><BR> -->
+<script>
+
+	var equationElem = document.getElementById('equation'),
+		answerElem = document.getElementById('answer'),
+		resultElem = document.getElementById('result'),
+		zadanieElem = document.getElementById('zadanie'),
+		ostalosSoobshenieElem = document.getElementById('ostalosSoobshenie'),
+		zElem = document.getElementById("z"),
+		dElem = document.getElementById("d"),
+		counterElem = document.getElementById("counter"),    //счетчик оставшихся заданий
+	
+		// текущее уравнение
+		currentEquation,
+		
+		d = 42, // счетчик оставшихся примеров
+		z = 0, // счетчик ошибок
+		counter = 0; // счетчик решенных примеров
+	
+	answerElem.onkeypress = handle;
+	
+	generateEquation();
+	viewEquation();
+	viewInfo();
+	
+	function check() {
+		var answer = answerElem.value;
+		if (currentEquation.trueAnswer==answer) {         // как применить фунуцию 
+		//if (x==answer) {         // как применить фунуцию 
+			resultElem.innerHTML = "Верно";
+            d = d-1;
+			counter = counter + 1;
+            generateEquation();
+			viewEquation();
+		} else {
+			resultElem.innerHTML = "Не верно";
+            z = z + 1; //увеличение счетчика ошибок
+		}
+		
+		answerElem.value = "";
+		
+		if (d == 0) {
+			zadanieElem.style.display = "none";
+			document.getElementById("result").innerHTML = "Молодец! Тест пройден!";
+			document.getElementById("ostalosSoobshenie").style.display = "none";
+			document.getElementById("d").style.display = "none";
+			
+		}
+		viewInfo();
+		
+	}
+	
+	// СГЕНЕНИРИРОВАТЬ УРАВНЕНИЕ
+	function generateEquation() {
+		if (d > 39) {
+			currentEquation = getEquation_1();
+		} else if (d > 36){
+			currentEquation = getEquation_2();
+		} else if (d > 33){
+			currentEquation = getEquation_3();
+		} else if (d > 30){
+			currentEquation = getEquation_4();
+		} else if (d > 27){
+			currentEquation = getEquation_5();
+		} else if (d > 24){
+			currentEquation = getEquation_6();
+		} else if (d > 21){
+			currentEquation = getEquation_7();
+		} else if (d > 18){
+			currentEquation = getEquation_8();
+		} else if (d > 15){
+			currentEquation = getEquation_9();
+		} else if (d > 12){
+			currentEquation = getEquation_10();
+		} else if (d > 9){
+			currentEquation = getEquation_11();
+		} else if (d > 6){
+			currentEquation = getEquation_12();
+		} else if (d > 3){
+			currentEquation = getEquation_13();
+		} else {
+			currentEquation = getEquation_14();
+		}
+	}
+		
+	
+	function handle(event) {      //функция для возможности ввода клавишей enter совместно с кнопкой "проверить"
+		if (event.keyCode == 13) {
+			check();
+		}
+	}
+
+	function viewEquation() {
+		equationElem.innerHTML = currentEquation.content;	// вывод на экран уравнения
+    }
+	
+	function viewInfo() {
+		zElem.innerHTML = z;        // вывод на экран количества оставшихся примеров
+		dElem.innerHTML = d;		// вывод на экран 
+	    counterElem.innerHTML = counter; //счетчик решенных примеров
+	}
+	
+	function randomInteger(min, max) {
+		var rand = min - 0.5 + Math.random() * (max - min + 1)
+		rand = Math.round(rand);
+		return rand;
+	}
+	
+	
+	// RENAME a*0.1=!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_1() {
+		var equation = {};
+		var a = randomInteger(11, 99),  //ввод первоначальных данных
+		    b = 0.1,
+			x0 = a*b,
+			x=Math.round((x0)*10)/10;
+			
+		equation.content = a + ' * ' + b +' = ' ;
+		equation.trueAnswer = x;
+		return equation;
+		
+	}
+	// RENAME a*0.01=!!!!!!!
+	function getEquation_2() {
+		var equation = {};
+		var a = randomInteger(11, 99),  //ввод первоначальных данных
+		    b = 0.01,
+			x0 = a*b,
+			x=Math.round((x0)*100)/100;
+		equation.content = a + ' * ' + b +' = ' ;
+		equation.trueAnswer = x;
+		return equation;
+		
+	}
+	// RENAME (x*10)/0.1=!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_3() {
+		var equation = {};
+		var x0 = randomInteger(11, 99),  //ввод первоначальных данных
+        x=x0*10,
+		b = 0.1;
+			
+			
+		equation.content = (x*b) + ' / ' + b +' = ' ;
+		equation.trueAnswer = x;
+		return equation;
+		
+	}// RENAME (x*100)/0.01=!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	function getEquation_4() {
+		var equation = {};
+		var x = randomInteger(11, 99),  //ввод первоначальных данных
+		    x=x0*100,
+		b = 0.01;
+			
+			
+		equation.content = (x*b) + ' / ' + b +' = ' ;
+		equation.trueAnswer = x;
+		return equation;
+		
+	}
+	
+	// RENAME a/b=
+	function getEquation_5() {
+		var equation = {};
+		var a0 = randomInteger(1001, 9999),
+		//	a=Math.round((a0)*1)/100,
+			b = 0.1,
+			x0=a/b,
+			x=Math.round((x0)*10)/10;
+		
+		
+		equation.content = a + ' / ' + b +' = ' ;
+		equation.trueAnswer = x;
+		return equation;
+	}
+	// RENAME a/b=
+	function getEquation_6() {
+		var equation = {};
+		var a0 = randomInteger(1001, 9999),
+			a=Math.round((a0)*1)/100,
+			b = 0.01,
+			x0=a*b,
+			x=Math.round((x0)*1)/1;
+		
+		
+		equation.content = a + ' / ' + b +' = ' ;
+		equation.trueAnswer = x;
+		return equation;
+	}
+	// RENAME a*b=
+	function getEquation_7() {
+		var equation = {};
+		var a0 = randomInteger(1001, 9999),
+			a=Math.round((a0)*1)/100,
+			b = 0.1,
+			x0=a*b,
+			x=Math.round((x0)*1000)/1000;
+		
+		
+		equation.content = a + ' * ' + b +' = ' ;
+		equation.trueAnswer = x;
+		return equation;
+	}
+	// RENAME a/b=
+	function getEquation_8() {
+		var equation = {};
+		var a0 = randomInteger(1001, 9999),
+			a=Math.round((a0)*1)/100,
+			b = 100,
+			x0=a/b,
+			x=Math.round((x0)*10000)/10000;
+		
+		
+		equation.content = a + ' / ' + b +' = ' ;
+		equation.trueAnswer = x;
+		return equation;
+	}
+	// RENAME a/10=
+	function getEquation_9() {
+		var equation = {};
+		var a = randomInteger(11, 99),
+			b = 10,
+			x0=a/b,
+			x=Math.round((x0)*10)/10;
+		
+		
+		equation.content = a + ' / ' + b +' = ' ;
+		equation.trueAnswer = x;
+		return equation;
+	}
+	// RENAME a/100=
+	function getEquation_10() {
+		var equation = {};
+		var a = randomInteger(11, 99),
+			b = 100,
+			x0=a/b,
+			x=Math.round((x0)*100)/100;
+		
+		
+		equation.content = a + ' / ' + b +' = ' ;
+		equation.trueAnswer = x;
+		return equation;
+	}
+	// RENAME a/1000=
+	function getEquation_11() {
+		var equation = {};
+		var a = randomInteger(11, 99),
+			b = 1000,
+			x0=a/b,
+			x=Math.round((x0)*1000)/1000;
+		
+		
+		equation.content = a + ' / ' + b +' = ' ;
+		equation.trueAnswer = x;
+		return equation;
+	}
+	// RENAME (a/1000)*10=
+	function getEquation_12() {
+		var equation = {};
+		var a0 = randomInteger(11, 99),
+		    a = Math.round((a0)*1)/100,
+			b = 10,
+			x0=a*b,
+			x=Math.round((x0)*10)/10;
+		
+		
+		equation.content = a + ' * ' + b +' = ' ;
+		equation.trueAnswer = x;
+		return equation;
+	}
+	// RENAME (a/1000)*100=
+	function getEquation_13() {
+		var equation = {};
+		var a0 = randomInteger(11, 99),
+		    a = Math.round((a0)*1)/100,
+			b = 100,
+			x0=a*b,
+			x=Math.round((x0)*1)/1;
+		
+		
+		equation.content = a + ' * ' + b +' = ' ;
+		equation.trueAnswer = x;
+		return equation;
+	}
+	// RENAME (a/1000)*1000=
+	function getEquation_14() {
+		var equation = {};
+		var a0 = randomInteger(11, 99),
+		    a = Math.round((a0)*1)/100,
+			b = 1000,
+			x0=a*b,
+			x=Math.round((x0)*1)/1;
+		
+		
+		equation.content = a + ' * ' + b +' = ' ;
+		equation.trueAnswer = x;
+		return equation;
+	}
+</script>
+</body>
+</html>

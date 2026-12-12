@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="../../style.css" rel="stylesheet">
+<link href="../../bootstrap/css/bootstrap.css" rel="stylesheet">
+<script src="../../jquery-3.3.1.min.js"></script>
+<script src="../../bootstrap/js/bootstrap.js"></script>
+<title>Сложение и вычитание отрицательных чисел</title>
+</head>
+<body>
+
+<div class="container">
+<img src="../../top.jpg">
+<p class="h6">Сложение и вычитание нескольких отрицательных и положительных чисел</p><BR>
+
+<div class="left">
+	<div id="zadanie"   class="h6">
+		<span id="equation" class="variable"></span>
+		<input type="text" id="answer" size="6"/>
+		<input type="submit" value="Проверить" onclick="check()" />
+	</div>
+
+<p  class="h6">
+<span id="result"></span><br>
+<span>Количество ошибок: </span>
+<span id="z" class="variable"></span><BR>
+<span id="reschenoSoobshenie">Решено примеров: </span>
+<span id="counter" class="variable"></span><BR>
+<span id="ostalosSoobshenie">Осталось примеров:</span> <span id="d" class="variable"></span>
+</p>
+<BR><BR>
+Следующее :<BR>
+<A HREF="minus14.html">Умножение, деление <BR>отрицательных и положительных чисел</A><BR><BR>
+<div class="h5">	<A HREF="../../index.html"> Главная</A></div><BR>
+</div>
+
+<div class="right">
+<!-- 	<p  class="h5"> -->
+	Подсказка:<BR>
+Учимся группировать<BR>
+положительные и отрицательные числа<BR><BR>
+
+5+7-3-4=(5+7)-(3+4)=12-7=5	<BR>
+6-3+7-2=(6+7)-(3+2)=13-5=8 <BR>
+3-7+2-4=(3+2)-(7+4)=5-11=-(11-5)=-6<BR>
+-3-7+4-8=4-(3+7+8)=4-18=-(18-4)=-14<BR>
+3+(+7)+(-4)+(-2)=3+7-4-2=(3+7)-(4+2)=10-6=4<BR>
+7-(+3)-(-5)+(-6)=7-3+5-6=(7+5)-(3+6)=12-9=3<BR>
+6-(-(+2))-(-(-5))+(-8)=6+2-5-8=(6+2)-(5+8)=8-13=-5<BR>
+-3-(+4)-(-5)+(-6)+7-1=-3-4+5-6+7-1=-(3+4+6+1)+(5+7)=-14+12=-2<BR>
+7+<s>29</s>-4-<s>29</s>=7-4=3 (взаимно сокращаем противоположные числа)<BR>
+-21+21+15+3+4-15=(-21+21)+(15-15)+(3+4)=0+0+7=7 (взаимно<BR> сокращаем противоположные числа)<BR>
+	
+<!-- </p> -->
+</div>
+</div>
+
+
+<!-- <A HREF="" id="link">Главная</A><BR> -->
+<script>
+
+	var equationElem = document.getElementById('equation'),
+		answerElem = document.getElementById('answer'),
+		resultElem = document.getElementById('result'),
+		zadanieElem = document.getElementById('zadanie'),
+		ostalosSoobshenieElem = document.getElementById('ostalosSoobshenie'),
+		zElem = document.getElementById("z"),
+		dElem = document.getElementById("d"),
+		counterElem = document.getElementById("counter"),    //счетчик оставшихся заданий
+	
+		// текущее уравнение
+		currentEquation,
+		
+		d = 30, // счетчик оставшихся примеров
+		z = 0, // счетчик ошибок
+		counter = 0; // счетчик решенных примеров
+	
+	answerElem.onkeypress = handle;
+	
+	generateEquation();
+	viewEquation();
+	viewInfo();
+	
+	function check() {
+		var answer = answerElem.value;
+		if (currentEquation.trueAnswer==answer) {         // как применить фунуцию 
+		//if (x==answer) {         // как применить фунуцию 
+			resultElem.innerHTML = "Верно";
+            d = d-1;
+			counter = counter + 1;
+            generateEquation();
+			viewEquation();
+		} else {
+			resultElem.innerHTML = "Не верно";
+            z = z + 1; //увеличение счетчика ошибок
+		}
+		
+		answerElem.value = "";
+		
+		if (d == 0) {
+			zadanieElem.style.display = "none";
+			document.getElementById("result").innerHTML = "Молодец! Тест пройден!";
+			document.getElementById("ostalosSoobshenie").style.display = "none";
+			document.getElementById("d").style.display = "none";
+			
+		}
+		viewInfo();
+		
+	}
+	
+	// СГЕНЕНИРИРОВАТЬ УРАВНЕНИЕ
+	function generateEquation() {
+		if (counter < 3) {
+			currentEquation = getEquation_1();
+		} else if (counter < 6){
+			currentEquation = getEquation_2();
+		} else if (counter < 9){
+			currentEquation = getEquation_3();
+		} else if (counter < 12){
+			currentEquation = getEquation_4();
+		} else if (counter < 15){
+			currentEquation = getEquation_5();
+		} else if (counter < 18){
+			currentEquation = getEquation_6();
+	    } else if (counter <21){
+            currentEquation = getEquation_7();
+		} else if (counter <24){
+            currentEquation = getEquation_8();
+		} else if (counter <27){
+            currentEquation = getEquation_9();
+		} else {
+			currentEquation = getEquation_10();
+		}
+	}
+		
+	
+	function handle(event) {      //функция для возможности ввода клавишей enter совместно с кнопкой "проверить"
+		if (event.keyCode == 13) {
+			check();
+		}
+	}
+
+	function viewEquation() {
+		equationElem.innerHTML = currentEquation.content;	// вывод на экран уравнения
+    }
+	
+	function viewInfo() {
+		zElem.innerHTML = z;        // вывод на экран количества оставшихся примеров
+		dElem.innerHTML = d;		// вывод на экран 
+	    counterElem.innerHTML = counter; //счетчик решенных примеров
+	}
+	
+	function randomInteger(min, max) {
+		var rand = min - 0.5 + Math.random() * (max - min + 1)
+		rand = Math.round(rand);
+		return rand;
+	}
+	
+	// RENAME a+b-c-d
+	function getEquation_1() {
+		var equation = {};
+		var a = randomInteger(5, 9),  //ввод первоначальных данных
+		    b = randomInteger(5, 9),
+			c = randomInteger(1, 4),
+			d = randomInteger(3, 6),
+			x = a+b-c-d;
+			
+		equation.content =  + a + ' + ' + b + ' - ' + c + ' - '+d+' = ' ;
+		equation.trueAnswer = x;
+		return equation;
+		
+	}
+	// RENAME a-b+c-d > 0
+	function getEquation_2() {
+		var equation = {};
+		var a = randomInteger(5, 9),  //ввод первоначальных данных
+		    b = randomInteger(1, 4),
+			c = randomInteger(5, 9),
+			d = randomInteger(3, 6),
+			x = a-b+c-d;
+			
+		equation.content =  +a+' - '+b+' + '+c+' - '+d+' = ' ;
+		equation.trueAnswer = x;
+		return equation;
+		
+	}
+	// RENAME -a-b+c-d <0
+	function getEquation_3() {
+		var equation = {};
+		var b = randomInteger(5, 9),  //ввод первоначальных данных
+		    a = randomInteger(1, 4),
+			d = randomInteger(5, 9),
+			c = randomInteger(1, 9),
+			x = a-b+c-d;
+			
+		equation.content =  +a+' - '+b+' + '+c+' - '+d+' = ' ;
+		equation.trueAnswer = x;
+		return equation;
+		
+	}
+		// RENAME -a-b+c-d <0
+	function getEquation_4() {
+		var equation = {};
+		var b = randomInteger(5, 9),  //ввод первоначальных данных
+		    a = -randomInteger(1, 4),
+			d = randomInteger(5, 9),
+			c = randomInteger(1, 9),
+			x = a-b+c-d;
+			
+		equation.content =  +a+' - '+b+' + '+c+' - '+d+' = ' ;
+		equation.trueAnswer = x;
+		return equation;
+		
+	}
+
+
+
+
+	// RENAME a+(+b)+(-c)+(-d)
+	function getEquation_5() {
+		var equation = {};
+		var a = randomInteger(5, 9),  //ввод первоначальных данных
+		    b = randomInteger(5, 9),
+			c = -randomInteger(1, 4),
+			d = -randomInteger(3, 6),
+			x = a+b+c+d;
+			
+		equation.content =  + a + ' + (+' + b + ') + (' + c + ') + ('+d+') = ' ;
+		equation.trueAnswer = x;
+		return equation;
+		
+	}
+	
+	// RENAME a-(+b)-(-c)+(-d)
+	function getEquation_6() {
+		var equation = {};
+		var a = randomInteger(1, 9),  //ввод первоначальных данных
+		    b = randomInteger(1, 9),
+			c = -randomInteger(1, 9),
+			d = -randomInteger(3, 9),
+			x = a-b-c+d;
+			
+		equation.content =  + a + ' - (+' + b + ') - (' + c + ') + ('+d+') = ' ;
+		equation.trueAnswer = x;
+		return equation;
+		
+	}
+		// RENAME a-(-(+b))-(-(-c))+(-d)
+	function getEquation_7() {
+		var equation = {};
+		var a = randomInteger(1, 9),  //ввод первоначальных данных
+		    b = randomInteger(1, 9),
+			c = -randomInteger(1, 9),
+			d = -randomInteger(3, 9),
+			x = a+b+c+d;
+			
+		equation.content =  + a + ' + (-(-' + b + ')) - (-(' + c + ')) + ('+d+') = ' ;
+		equation.trueAnswer = x;
+		return equation;
+		
+	}
+	// RENAME -a-(+b)-(-c)+(-d)+e-f
+	function getEquation_8() {
+		var equation = {};
+		var a = -randomInteger(1, 9),  //ввод первоначальных данных
+		    b = randomInteger(1, 9),
+			c = -randomInteger(1, 9),
+			d = -randomInteger(3, 9),
+			e = randomInteger(3, 9),
+			f = randomInteger(3, 9),
+			x = a-b-c+d+e-f;
+			
+		equation.content =  + a + ' - (+' + b + ') - (' + c + ') + ('+d+') + '+e+' - '+f+' = ' ;
+		equation.trueAnswer = x;
+		return equation;
+		
+	}
+	// RENAME a+b-c-d d=b
+	function getEquation_9() {
+		var equation = {};
+		var a = randomInteger(5, 9),  //ввод первоначальных данных
+		    b = randomInteger(21, 49),
+			c = randomInteger(1, 4),
+			d = b,
+			x = a+b-c-d;
+			
+		equation.content =  + a + ' + ' + b + ' - ' + c + ' - '+d+' = ' ;
+		equation.trueAnswer = x;
+		return equation;
+		
+	}
+	// RENAME -a+b-c+d+e-f  a=b, c=f
+	function getEquation_10() {
+		var equation = {};
+		var a = randomInteger(21, 45),  //ввод первоначальных данных
+		    b = a,
+			c = randomInteger(11, 19),
+			d = randomInteger(3, 9),
+			e = randomInteger(3, 9),
+			f = c,
+			x = -a+b+c+d+e-f;
+			
+		equation.content =  + a + ' - ' + b + ' + ' + c + ' + '+d+' + '+e+' - '+f+' = ' ;
+		equation.trueAnswer = x;
+		return equation;
+		
+	}
+
+</script>
+<footer id="footer"><div>&copy;  Владимир Спирин, 2019-2020, e-mail:  <a href='mailto:vspiri@mail.ru'>vspiri@mail.ru</></div></footer>
+</body>
+</html>
